@@ -1333,7 +1333,8 @@ async function probeDatabaseUrl(databaseURL){
     res = await fetch(target.href, { method:'GET', signal: ctrl.signal, cache:'no-store' });
   }catch(_){
     clearTimeout(t);
-    throw new Error('databaseURL 주소에 연결하지 못했어요. 인터넷 연결과 databaseURL을 확인해 주세요.');
+    // 첫 접속 때 네트워크가 느려 확인 요청이 늦어도 SDK 연결은 계속 시도한다 (실제 연결 오류는 SDK·10초 타이머가 알려 줌)
+    return true;
   }
   clearTimeout(t);
   if(res.status === 404){
