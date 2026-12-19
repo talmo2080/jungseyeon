@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정세연 대표의 1인 AI 오피스</title>
+<meta name="description" content="정세연 대표의 1인 AI 오피스 — 디온·뮤즈·챗지피티·버드 4명의 AI 비서와 함께 일하는 실시간 대시보드">
+<meta name="theme-color" content="#F5F4F9">
+<meta property="og:title" content="정세연 대표의 1인 AI 오피스">
+<meta property="og:description" content="디온·뮤즈·챗지피티·버드가 함께 일하고 있어요">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23EDE9FE'/%3E%3Ctext x='50' y='68' font-size='56' font-weight='bold' text-anchor='middle' fill='%236D5BD0' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  if (window.tailwind) {
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'sans-serif']
+          }
+        }
+      }
+    };
+  }
+</script>
+<style>
+  :root{
+    --brand:#6D5BD0; --brand-soft:#EDE9FE; --mint:#10B981; --mint-soft:#E6F8F1;
+    --ink:#1E1B2E; --muted:#7A7690; --line:#EEECF5; --bg:#F5F4F9;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html{ scroll-behavior: smooth; }
+  body{
+    min-height:100vh; margin:0; color:var(--ink);
+    background: radial-gradient(700px 320px at 50% -80px, rgba(167,139,250,.18), transparent 70%), var(--bg);
+    font-family:'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hidden{ display:none !important; }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ scrollbar-width:none; }
+  .app-wrap{ width:100%; max-width:28rem; margin:0 auto; padding:18px 16px 64px; }
+  .card{ background:#fff; border:1px solid rgba(233,230,244,.95); border-radius:24px; box-shadow:0 10px 30px -18px rgba(80,60,160,.25), 0 2px 6px rgba(80,60,160,.04); }
+  .logo-badge{ width:44px; height:44px; border-radius:16px; background:linear-gradient(140deg,#F1EDFF,#DDD4FB); color:#6D5BD0; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:900; flex-shrink:0; box-shadow:inset 0 0 0 1px rgba(124,108,240,.18), 0 6px 14px -8px rgba(109,91,208,.35); }
+  .conn-badge{ display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:5px 10px; font-size:10.5px; font-weight:800; border:1px solid #E7E4F2; background:#fff; color:#6B6780; white-space:nowrap; line-height:1.35; }
+  button.conn-badge{ cursor:pointer; transition:transform .12s; }
+  button.conn-badge:active{ transform:scale(.96); }
+  .conn-badge .conn-dot{ width:7px; height:7px; border-radius:999px; background:#A8A3BE; display:inline-block; flex-shrink:0; }
+  .conn-badge.live{ color:#0E9F6E; background:#ECFDF5; border-color:#C9F3E1; }
+  .conn-badge.live .conn-dot{ background:#10B981; box-shadow:0 0 0 2px rgba(16,185,129,.2); animation:pulseDot 1.6s ease-in-out infinite; }
+  .conn-badge.connecting{ color:#B7720A; background:#FFF7E6; border-color:#FBE3B8; }
+  .conn-badge.connecting .conn-dot{ background:#F59E0B; animation:pulseDot 1s ease-in-out infinite; }
+  .conn-badge.local .conn-dot{ background:#A8A3BE; }
+  @keyframes pulseDot{ 0%,100%{ opacity:1; transform:scale(1);} 50%{ opacity:.5; transform:scale(.8);} }
+  .working-dot{ animation:pulseDot 1.6s ease-in-out infinite; }
+  .summary-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; border-radius:16px; border:1px solid #EEECF5; background:#fff; padding:9px 12px; font-size:11.5px; color:#5B5870; box-shadow:0 4px 14px -10px rgba(80,60,160,.25); }
+  .pulse-dot{ width:7px; height:7px; border-radius:999px; background:#10B981; display:inline-block; animation:pulseDot 1.8s ease-in-out infinite; flex-shrink:0; }
+  .guide-btn{ display:inline-flex; align-items:center; gap:4px; border-radius:999px; border:1px solid #E1DDF2; background:#fff; padding:6px 10px; font-size:10.5px; font-weight:800; color:#5F5A78; box-shadow:0 2px 8px -4px rgba(80,60,160,.2); transition:all .15s; white-space:nowrap; }
+  .guide-btn:active{ transform:scale(.96); }
+  .metric{ border-radius:16px; background:#FAF9FD; border:1px solid #F1EFF8; padding:10px 5px 9px; text-align:center; }
+  .metric-num{ font-size:19px; font-weight:900; color:#221E36; line-height:1.1; letter-spacing:-0.02em; }
+  .metric-sub{ font-size:11px; font-weight:700; color:#A6A2BA; }
+  .metric-label{ margin-top:3px; font-size:10px; font-weight:700; color:#8A869E; white-space:nowrap; }
+  .avatar{ width:34px; height:34px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; flex-shrink:0; line-height:1; }
+  .avatar.sm{ width:28px; height:28px; font-size:11.5px; }
+  .assistant-row{ display:flex; width:100%; align-items:center; gap:10px; border-radius:16px; border:1px solid #F0EEF7; background:#fff; padding:9px 11px; text-align:left; transition:all .15s; }
+  .assistant-row:hover{ background:#FBFAFE; border-color:#E4DEFA; }
+  .assistant-row:active{ transform:scale(.99); }
+  .status-pill{ display:inline-flex; align-items:center; gap:4px; border-radius:999px; padding:3px 8px; font-size:10px; font-weight:800; white-space:nowrap; line-height:1.4; }
+  .status-dot{ width:6px; height:6px; border-radius:999px; display:inline-block; flex-shrink:0; }
+  .tag{ display:inline-flex; align-items:center; border-radius:999px; padding:3px 8px; font-size:10px; font-weight:800; white-space:nowrap; line-height:1.35; }
+  .tag-sm{ display:inline-flex; align-items:center; border-radius:999px; padding:2px 6px; font-size:9.5px; font-weight:800; white-space:nowrap; line-height:1.35; }
+  .tab-btn{ border-radius:999px; padding:8px 12px; font-size:12px; font-weight:800; white-space:nowrap; border:1px solid #EEECF5; background:#fff; color:#8A869E; box-shadow:0 3px 10px -8px rgba(80,60,160,.3); transition:all .15s; flex-shrink:0; }
+  .tab-btn.active{ background:#EDE9FE; border-color:#D3C8FC; color:#5A48C8; box-shadow:0 4px 12px -8px rgba(109,91,208,.55); }
+  .section-title{ font-size:15px; font-weight:900; color:#1E1B2E; letter-spacing:-0.01em; line-height:1.35; }
+  .hint{ font-size:11.5px; line-height:1.65; color:#8A869E; }
+  .form-label{ font-size:10.5px; font-weight:800; color:#8A869E; letter-spacing:.01em; }
+  .chip{ border-radius:999px; border:1px solid #EAE7F3; background:#fff; padding:6px 11px; font-size:11.5px; font-weight:800; color:#77738C; transition:all .12s; white-space:nowrap; }
+  .chip.active{ background:#EDE9FE; border-color:#C9BEFA; color:#5A48C8; }
+  .chip:active{ transform:scale(.96); }
+  .input, .select, .textarea{ border-radius:14px; border:1px solid #E6E3F1; background:#fff; padding:9px 11px; font-size:12.5px; color:#2A2640; outline:none; transition:border .15s, box-shadow .15s; display:block; }
+  .input:focus, .select:focus, .textarea:focus{ border-color:#B9ABF7; box-shadow:0 0 0 3px rgba(124,108,240,.12); }
+  .input::placeholder, .textarea::placeholder{ color:#B4B0C6; }
+  .select{ appearance:auto; }
+  .btn-primary{ display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:14px; background:linear-gradient(135deg,#7C6CF0,#6552CC); color:#fff; font-size:12.5px; font-weight:900; padding:10px 14px; box-shadow:0 8px 18px -10px rgba(101,82,204,.65); transition:transform .12s, filter .12s; }
+  .btn-primary:active{ transform:scale(.985); filter:brightness(.97); }
+  .btn-soft{ display:inline-flex; align-items:center; justify-content:center; gap:4px; border-radius:11px; background:#F0EDFF; color:#5A48C8; font-size:11px; font-weight:800; padding:7px 9px; transition:all .12s; text-align:left; line-height:1.35; }
+  .btn-soft:active{ transform:scale(.97); background:#E7E2FF; }
+  .btn-ghost{ display:inline-flex; align-items:center; justify-content:center; gap:4px; border-radius:11px; border:1px solid #E7E4F2; background:#fff; color:#6B6780; font-size:11px; font-weight:800; padding:7px 9px; transition:all .12s; line-height:1.35; }
+  .btn-ghost:active{ transform:scale(.97); background:#FAF9FE; }
+  .empty{ border-radius:16px; border:1px dashed #E1DDF0; background:#FBFAFE; padding:18px 12px; text-align:center; font-size:11.5px; color:#9C98B0; line-height:1.6; }
+  .filter-chip{ border-radius:999px; border:1px solid #EEECF5; background:#fff; padding:5px 9px; font-size:10.5px; font-weight:800; color:#8A869E; white-space:nowrap; transition:all .12s; flex-shrink:0; }
+  .filter-chip.active{ background:#EDE9FE; border-color:#CFC4FB; color:#5A48C8; }
+  .msg-del{ margin-left:2px; width:17px; height:17px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; font-size:9px; color:#B4B0C6; line-height:1; flex-shrink:0; }
+  .msg-del:hover{ background:#FDECEC; color:#E05252; }
+  .step{ border-radius:999px; padding:3px 6px; font-size:9.5px; font-weight:800; background:#F5F4FA; color:#A6A2BA; white-space:nowrap; flex-shrink:0; }
+  .step.passed{ background:#EDE9FE; color:#5A48C8; }
+  .step.current{ background:#6552CC; color:#fff; }
+  .step-line{ height:2px; width:8px; background:#E8E5F3; border-radius:2px; flex:0 0 auto; }
+  .ceo-room{ border-radius:22px; border:1px solid #E2DBFB; background:linear-gradient(150deg,#F7F4FF 0%,#EFEAFF 60%,#EAF6FF 130%); padding:14px; box-shadow:0 8px 22px -16px rgba(109,91,208,.45); }
+  .sticky-note{ display:flex; align-items:flex-start; gap:8px; border-radius:14px; background:#FFFDF0; border:1px solid #F3EBC2; padding:8px 10px; box-shadow:0 3px 8px -6px rgba(120,100,20,.25); }
+  .ceo-desk-art{ display:flex; align-items:center; gap:2px; background:rgba(255,255,255,.65); border-radius:14px; padding:6px 8px; border:1px solid rgba(255,255,255,.9); flex-shrink:0; }
+  .desk-card{ display:flex; flex-direction:column; width:100%; border-radius:20px; border:1px solid; padding:10px; text-align:left; transition:transform .12s; box-shadow:0 6px 16px -14px rgba(80,60,160,.5); }
+  .desk-card:active{ transform:scale(.98); }
+  .desk-scene{ position:relative; height:54px; border-radius:12px; background:rgba(255,255,255,.62); border:1px solid rgba(255,255,255,.9); display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:6px; overflow:hidden; }
+  .mini-monitor{ width:34px; height:25px; border-radius:7px; background:#fff; border:1.5px solid #E1DDF0; display:flex; align-items:center; justify-content:center; font-size:13px; box-shadow:0 3px 8px -5px rgba(80,60,160,.35); }
+  .mini-stand{ width:8px; height:4px; background:#DAD5EE; }
+  .mini-desk{ width:56px; height:6px; border-radius:3px; background:#D6D0EE; }
+  .desk-plant{ position:absolute; right:5px; bottom:4px; font-size:12px; }
+  .recent-box{ border-radius:12px; background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.9); padding:7px 8px; min-height:62px; flex:1; }
+  .modal{ position:fixed; inset:0; z-index:60; }
+  .modal-backdrop{ position:absolute; inset:0; background:rgba(24,20,44,.45); backdrop-filter:blur(2px); animation:fadeIn .18s ease-out; }
+  .modal-sheet{ position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:100%; max-width:28rem; max-height:88dvh; background:#fff; border-radius:24px 24px 0 0; box-shadow:0 -10px 40px rgba(30,20,70,.25); display:flex; flex-direction:column; overflow:hidden; animation:sheetUp .22s ease-out; }
+  .modal-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 16px; border-bottom:1px solid #F0EEF7; background:#fff; flex-shrink:0; }
+  .modal-close{ width:30px; height:30px; border-radius:999px; background:#F3F2F8; color:#6B6780; font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .modal-body{ overflow-y:auto; padding:14px 16px 20px; display:flex; flex-direction:column; gap:10px; }
+  .guide-card{ border-radius:18px; border:1px solid #EEECF5; background:#fff; padding:12px; }
+  .prompt-box{ border-radius:12px; background:#F7F6FC; border:1px solid #ECEAF6; padding:9px 10px; font-size:11px; line-height:1.6; color:#5B5870; white-space:pre-wrap; word-break:break-word; }
+  .toast{ position:fixed; left:50%; bottom:22px; transform:translate(-50%, 14px); z-index:70; background:#241F3A; color:#fff; font-size:12px; font-weight:700; padding:10px 16px; border-radius:999px; box-shadow:0 10px 24px -8px rgba(20,10,60,.5); opacity:0; pointer-events:none; transition:all .22s ease; max-width:calc(100% - 32px); text-align:center; }
+  .toast.show{ opacity:1; transform:translate(-50%,0); }
+  .toast.warn{ background:#B45309; }
+  @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
+  @keyframes sheetUp{ from{ transform:translate(-50%,24px); opacity:.6; } to{ transform:translate(-50%,0); opacity:1; } }
+  @media (min-width:640px){
+    .modal-sheet{ bottom:auto; top:50%; transform:translate(-50%,-50%); border-radius:24px; max-height:86vh; animation:sheetUpSm .22s ease-out; }
+    @keyframes sheetUpSm{ from{ transform:translate(-50%,-46%); opacity:0; } to{ transform:translate(-50%,-50%); opacity:1; } }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+
+  <!-- ===== 헤더 ===== -->
+  <header>
+    <div class="flex items-start justify-between gap-2.5">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <div class="logo-badge" aria-hidden="true">S</div>
+        <div class="min-w-0">
+          <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">SEYEON AI OFFICE</p>
+          <h1 class="mt-0.5 text-[18.5px] font-extrabold leading-snug tracking-tight text-slate-900">정세연 대표의 1인 AI 오피스</h1>
+        </div>
+      </div>
+      <button type="button" id="connBadge" data-action="go-firebase" class="conn-badge local mt-0.5 shrink-0" title="연결 상태 — 눌러서 Firebase 설정 열기" aria-label="연결 상태 및 Firebase 설정 열기">
+        <span class="conn-dot"></span><span id="connBadgeText">로컬 미리보기</span>
+      </button>
+    </div>
+    <p class="mt-2.5 text-[12.5px] text-slate-500">디온·뮤즈·챗지피티·버드가 함께 일하고 있어요</p>
+    <div class="summary-bar mt-2.5" aria-live="polite">
+      <span class="flex items-center gap-1.5"><span class="pulse-dot"></span><span>근무 중 <b id="sumWorking" class="text-slate-800">0</b>명 · 대표 정세연 + AI 4명</span></span>
+      <span class="text-slate-300">|</span>
+      <span>오늘 맡긴 일 <b id="sumTasks" class="text-slate-800">0</b></span>
+    </div>
+  </header>
+
+  <!-- ===== 비서 4인 상태 카드 ===== -->
+  <section class="card mt-4 p-4" aria-labelledby="officeTitle">
+    <div class="flex items-start justify-between gap-2">
+      <h2 id="officeTitle" class="text-[15.5px] font-extrabold leading-snug tracking-tight text-slate-900">AI 비서 4명이 사무실에 있어요</h2>
+      <button type="button" data-action="open-guide" class="guide-btn shrink-0">🔗 AI 연동 가이드</button>
+    </div>
+    <p class="mt-1.5 text-[11.5px] leading-relaxed text-slate-500">이름을 누르면 <b class="text-slate-600">'일하는 중 · 대기 · 완료'</b>로 상태를 바꿀 수 있어요</p>
+
+    <div class="mt-3 grid grid-cols-4 gap-2">
+      <div class="metric" title="일하는 중인 비서 수">
+        <p class="metric-num"><span id="mWorking">0</span><span class="metric-sub">/4</span></p>
+        <p class="metric-label">일하는 중</p>
+      </div>
+      <div class="metric" title="오늘 등록한 업무 지시 + 인스타 초안 + 블로그 요청">
+        <p class="metric-num" id="mTasks">0</p>
+        <p class="metric-label">오늘 맡긴 일</p>
+      </div>
+      <div class="metric" title="대표실에서 아직 확인하지 않은 항목">
+        <p class="metric-num" id="mTurn">0</p>
+        <p class="metric-label">내 차례</p>
+      </div>
+      <div class="metric" title="사내 채팅방에 남긴 메모 수">
+        <p class="metric-num" id="mMemo">0</p>
+        <p class="metric-label">협업 메모</p>
+      </div>
+    </div>
+
+    <div id="assistantList" class="mt-3 space-y-2"></div>
+
+    <div id="coreTagRow" class="mt-3 flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-3"></div>
+  </section>
+
+  <!-- ===== 탭 ===== -->
+  <nav id="tabBar" class="mt-4 flex gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="오피스 메뉴">
+    <button type="button" data-action="tab" data-tab="chat" class="tab-btn active">사내 채팅방</button>
+    <button type="button" data-action="tab" data-tab="floor" class="tab-btn">전체 평면도</button>
+    <button type="button" data-action="tab" data-tab="ceo" class="tab-btn">대표실</button>
+    <button type="button" data-action="tab" data-tab="insta" class="tab-btn">인스타·뮤즈</button>
+    <button type="button" data-action="tab" data-tab="blog" class="tab-btn">블로그·버드</button>
+  </nav>
+
+  <main id="tabContent" class="mt-3">
+
+    <!-- ===== 1) 사내 채팅방 ===== -->
+    <section class="tab-pane" data-pane="chat">
+      <div class="card p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="section-title">💬 사내 채팅방</h2>
+          <span class="text-[10.5px] text-slate-400">최신순</span>
+        </div>
+        <p class="hint mt-1">대표 또는 비서를 골라 메모·업무 지시를 남겨 보세요. 업무 태그로 일을 나눠 볼 수 있어요.</p>
+
+        <div class="mt-3 rounded-[20px] border border-[#EFEDF7] bg-[#FAF9FE] p-3">
+          <p class="form-label">보내는 사람</p>
+          <div id="chatSenderRow" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+
+          <div id="chatToWrap" class="mt-3">
+            <p class="form-label">받는 비서</p>
+            <div id="chatToRow" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+          </div>
+          <p id="chatToHint" class="hidden mt-3 rounded-xl border border-[#EFEDF7] bg-white/80 px-3 py-2 text-[11px] font-bold text-slate-500">→ 받는 사람: 정세연 대표</p>
+
+          <p class="form-label mt-3">종류</p>
+          <div id="chatKindRow" class="mt-1.5 flex gap-1.5">
+            <button type="button" data-action="chat-kind" data-kind="task" class="chip">📌 업무 지시</button>
+            <button type="button" data-action="chat-kind" data-kind="memo" class="chip">🗒️ 메모</button>
+          </div>
+
+          <p class="form-label mt-3">업무 태그</p>
+          <select id="chatTag" class="select tag-select mt-1.5 w-full" aria-label="업무 태그"></select>
+
+          <textarea id="chatInput" rows="2" maxlength="1000" class="textarea mt-3 w-full resize-none" placeholder="메모나 업무 지시를 적어 주세요"></textarea>
+          <button type="button" data-action="add-message" class="btn-primary mt-2 w-full">등록하기</button>
+        </div>
+
+        <div id="chatFilterRow" class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="chatList" class="mt-3 space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ===== 2) 전체 평면도 ===== -->
+    <section class="tab-pane hidden" data-pane="floor">
+      <div class="card p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="section-title">🗺️ 전체 평면도</h2>
+          <span class="text-[10.5px] text-slate-400">비서 책상을 누르면 채팅이 열려요</span>
+        </div>
+        <p class="hint mt-1">대표실과 4명의 비서 책상을 한눈에 봐요. 상태와 최근 작업이 실시간으로 바뀌어요.</p>
+        <div id="floorTagRow" class="mt-2 flex flex-wrap items-center gap-1.5"></div>
+        <div id="floorPlan" class="mt-3"></div>
+      </div>
+    </section>
+
+    <!-- ===== 3) 대표실 ===== -->
+    <section class="tab-pane hidden" data-pane="ceo">
+      <div class="card p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="section-title">👑 대표실</h2>
+          <span id="turnPendingBadge" class="tag" style="background:#FFF4DC;color:#B7720A">확인 대기 0건</span>
+        </div>
+        <p class="hint mt-1">비서들이 물어보거나 대표 확인이 필요한 일을 모아 둬요. 확인을 마치면 동그라미를 눌러 완료하세요.</p>
+
+        <div class="mt-3 rounded-[20px] border border-[#EFEDF7] bg-[#FAF9FE] p-3">
+          <p class="form-label">'내 차례' 항목 추가</p>
+          <input id="myTurnInput" type="text" maxlength="160" class="input mt-1.5 w-full" placeholder="예) 인스타 초안 문구 최종 확인">
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <div>
+              <p class="form-label">누구 일인가요</p>
+              <select id="myTurnFrom" class="select mt-1.5 w-full" aria-label="담당 비서">
+                <option value="muse">뮤즈</option>
+                <option value="gpt">챗지피티</option>
+                <option value="bird">버드</option>
+                <option value="dion">디온</option>
+                <option value="ceo">직접</option>
+              </select>
+            </div>
+            <div>
+              <p class="form-label">업무 태그</p>
+              <select id="myTurnTag" class="select tag-select mt-1.5 w-full" aria-label="업무 태그"></select>
+            </div>
+          </div>
+          <button type="button" data-action="add-myturn" class="btn-primary mt-2 w-full">추가하기</button>
+        </div>
+
+        <div id="turnFilterRow" class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="myTurnList" class="mt-2.5 space-y-2"></div>
+      </div>
+
+      <!-- Firebase 설정 -->
+      <div class="card mt-3 p-4" id="fbCard">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="section-title">🔥 Firebase 간편 연동</h2>
+            <p class="hint mt-1">설정값을 넣으면 상태·채팅·초안·내 차례·메모가 모든 기기에서 실시간으로 동기화돼요. 비워 두면 이 브라우저에만 저장되는 '로컬 미리보기'로 동작해요.</p>
+          </div>
+          <span id="fbStatusPill" class="conn-badge local shrink-0"><span class="conn-dot"></span>로컬 미리보기</span>
+        </div>
+
+        <div id="fbConnInfo" class="hidden mt-2 rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2 text-[11px] font-bold leading-relaxed text-emerald-700"></div>
+
+        <p class="form-label mt-3">firebaseConfig 붙여넣기 (JSON 또는 <span class="font-mono">const firebaseConfig = {…}</span>)</p>
+        <textarea id="fbJson" rows="4" spellcheck="false" autocomplete="off" class="textarea mt-1.5 w-full resize-y font-mono text-[10.5px] leading-relaxed" placeholder='{
+  "apiKey": "AIza...",
+  "authDomain": "my-office.firebaseapp.com",
+  "databaseURL": "https://my-office-default-rtdb.firebaseio.com",
+  "projectId": "my-office",
+  "appId": "1:123456789:web:abc123"
+}'></textarea>
+
+        <div class="mt-2 grid gap-2">
+          <div>
+            <p class="form-label">apiKey</p>
+            <input id="fb_apiKey" type="text" class="input mt-1 w-full font-mono text-[11px]" placeholder="AIza..." autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <p class="form-label">projectId</p>
+            <input id="fb_projectId" type="text" class="input mt-1 w-full font-mono text-[11px]" placeholder="my-office" autocomplete="off" spellcheck="false">
+          </div>
+          <div>
+            <p class="form-label">databaseURL <span class="font-normal text-slate-400">(Realtime Database 주소)</span></p>
+            <input id="fb_databaseURL" type="url" class="input mt-1 w-full font-mono text-[11px]" placeholder="https://my-office-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false">
+          </div>
+          <div id="fbSuggest" class="hidden">
+            <button type="button" data-action="fb-fill-default-url" class="btn-ghost w-full"></button>
+            <p class="mt-1 text-[10px] leading-relaxed text-slate-400">기본(미국) 리전이면 이 주소가 맞아요. 아시아 리전이라면 콘솔에 적힌 주소를 붙여넣어 주세요.</p>
+          </div>
+        </div>
+
+        <details id="fbMoreFields" class="mt-2 rounded-2xl border border-[#EFEDF7] bg-[#FAF9FE] p-3">
+          <summary class="cursor-pointer text-[11px] font-extrabold text-slate-500">나머지 항목 직접 입력하기 (authDomain · appId 등)</summary>
+          <div class="mt-2 grid gap-2">
+            <input id="fb_authDomain" type="text" class="input w-full font-mono text-[11px]" placeholder="authDomain" autocomplete="off" spellcheck="false">
+            <input id="fb_storageBucket" type="text" class="input w-full font-mono text-[11px]" placeholder="storageBucket" autocomplete="off" spellcheck="false">
+            <input id="fb_messagingSenderId" type="text" class="input w-full font-mono text-[11px]" placeholder="messagingSenderId" autocomplete="off" spellcheck="false">
+            <input id="fb_appId" type="text" class="input w-full font-mono text-[11px]" placeholder="appId" autocomplete="off" spellcheck="false">
+            <input id="fb_measurementId" type="text" class="input w-full font-mono text-[11px]" placeholder="measurementId (선택)" autocomplete="off" spellcheck="false">
+          </div>
+        </details>
+
+        <div class="mt-3 flex gap-2">
+          <button type="button" data-action="fb-save" class="btn-primary flex-1">저장하고 연결</button>
+          <button type="button" data-action="fb-disconnect" id="fbDisconnectBtn" class="btn-ghost hidden">연결 해제</button>
+        </div>
+        <div id="fbMessage" class="hidden mt-2 rounded-xl px-3 py-2 text-[11px] font-semibold leading-relaxed"></div>
+
+        <details class="mt-3 rounded-2xl border border-[#EFEDF7] bg-white p-3">
+          <summary class="cursor-pointer text-[11.5px] font-extrabold text-slate-600">파이어베이스 준비 순서 (처음 한 번만)</summary>
+          <ol class="mt-2 list-decimal space-y-1.5 pl-4 text-[11.5px] leading-relaxed text-slate-600">
+            <li><b>console.firebase.google.com</b> 접속 → Google 계정 로그인 → <b>'프로젝트 추가'</b>로 무료 프로젝트를 만듭니다. (무료 Spark 요금제로 충분해요)</li>
+            <li>왼쪽 메뉴 <b>빌드 → Realtime Database</b> → <b>'데이터베이스 만들기'</b> → 위치 선택 → <b>'테스트 모드'</b>로 시작합니다.</li>
+            <li>프로젝트 설정(⚙) → <b>'내 앱'</b>에서 웹 앱 <b>&lt;/&gt;</b>을 추가하고, 보여 주는 <b>firebaseConfig</b> 코드를 복사해 위 칸에 붙여넣습니다.</li>
+            <li>Realtime Database <b>'데이터'</b> 탭 맨 위의 주소를 <b>databaseURL</b> 칸에 넣습니다. (주소가 이미 있으면 그대로 두세요)</li>
+            <li><b>'저장하고 연결'</b>을 누르면 위쪽 연결 배지가 <b>● 실시간 연결</b>로 바뀝니다.</li>
+          </ol>
+          <p class="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-[10.5px] leading-relaxed text-amber-700">※ 테스트 모드는 주소를 아는 사람이면 누구나 읽고 쓸 수 있어요. 오피스 주소를 공개 게시판에 올리지 말고, 익숙해지면 Realtime Database '규칙'에서 접근을 좁혀 주세요. (firebaseConfig 값 자체는 웹에 공개돼도 되는 값이에요)</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 4) 인스타·뮤즈 ===== -->
+    <section class="tab-pane hidden" data-pane="insta">
+      <div class="card p-4">
+        <h2 class="section-title">📸 인스타·뮤즈</h2>
+        <p class="hint mt-1">뮤즈가 만든 인스타 콘텐츠 초안을 등록하고, 챗지피티 더블체크 → 검수완료 → 발행완료 순서로 관리해요.</p>
+
+        <div class="mt-3 rounded-[20px] border border-[#EFEDF7] bg-[#FAF9FE] p-3">
+          <p class="form-label">새 인스타 초안</p>
+          <input id="instaTitle" type="text" maxlength="120" class="input mt-1.5 w-full" placeholder="제목 · 예) 겨울철 두피 건조, 이렇게 관리해 보세요">
+          <textarea id="instaBody" rows="4" maxlength="1800" class="textarea mt-2 w-full resize-y" placeholder="본문을 붙여넣거나 적어 주세요"></textarea>
+          <div class="mt-2">
+            <p class="form-label">업무 태그</p>
+            <select id="instaTag" class="select tag-select mt-1.5 w-full" aria-label="업무 태그"></select>
+          </div>
+          <button type="button" data-action="add-insta" class="btn-primary mt-2 w-full">초안 등록</button>
+        </div>
+
+        <div id="instaFilterRow" class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="instaList" class="mt-3 space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ===== 5) 블로그·버드 ===== -->
+    <section class="tab-pane hidden" data-pane="blog">
+      <div class="card p-4">
+        <h2 class="section-title">🐦 블로그·버드</h2>
+        <p class="hint mt-1">주제와 키워드를 넣으면 버드에게 보낼 '블로그 작성 + 임시저장' 지시문을 복사해 줄게요.</p>
+
+        <div class="mt-3 rounded-[20px] border border-[#EFEDF7] bg-[#FAF9FE] p-3">
+          <p class="form-label">네이버 블로그 요청</p>
+          <input id="blogTopic" type="text" maxlength="120" class="input mt-1.5 w-full" placeholder="주제 · 예) 겨울철 두피 건조 예방법">
+          <input id="blogKeyword" type="text" maxlength="160" class="input mt-2 w-full" placeholder="키워드 · 예) 두피 건조, 겨울 두피 관리 (쉼표로 구분)">
+          <input id="blogMemo" type="text" maxlength="160" class="input mt-2 w-full" placeholder="참고 메모 (선택) · 예) 샵 시술 후기 중심으로">
+          <div class="mt-2">
+            <p class="form-label">업무 태그</p>
+            <select id="blogTag" class="select tag-select mt-1.5 w-full" aria-label="업무 태그"></select>
+          </div>
+          <button type="button" data-action="add-blog" class="btn-primary mt-2 w-full">요청 추가</button>
+        </div>
+
+        <div id="blogFilterRow" class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="blogList" class="mt-3 space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-6 pb-4 text-center text-[10px] leading-relaxed text-slate-400">
+    SEYEON AI OFFICE · 정세연 대표의 1인 AI 오피스<br>GitHub Pages · Firebase Realtime Database
+  </footer>
+</div>
+
+<!-- ===== AI 연동 가이드 모달 ===== -->
+<div id="guideModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="modal-backdrop" data-action="close-guide"></div>
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <div>
+        <p class="text-[9.5px] font-bold uppercase tracking-[0.18em] text-slate-400">CONNECT GUIDE</p>
+        <h2 id="guideTitle" class="text-[16px] font-extrabold text-slate-900">🔗 AI 연동 가이드</h2>
+      </div>
+      <button type="button" data-action="close-guide" class="modal-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="rounded-2xl bg-[#F7F5FF] p-3 text-[11.5px] leading-relaxed text-slate-600">
+        <b class="text-[#5F4FC8]">토큰(무료 크레딧)을 아끼는 기본 원칙</b><br>
+        자동으로 24시간 불러오는 대신, <b>일이 끝난 순간에만 한 번씩</b> 오피스에 기록해요. 챗지피티·버드는 '복사 → 붙여넣기'로 연결해서 추가 API 요금이 들지 않습니다.
+      </div>
+
+      <div class="guide-card">
+        <div class="flex items-center gap-2.5">
+          <span class="avatar" style="background:#EEE9FF;color:#6A55D4">디</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[12.5px] font-extrabold text-slate-800">디온 (피클) · 일상 팔로우업</p>
+            <p class="text-[10.5px] text-slate-400">매일 아침 브리핑 때 한 번만 기록</p>
+          </div>
+          <span class="tag" style="background:#E3F8EF;color:#0E9F6E">추가 비용 없음</span>
+        </div>
+        <p class="mt-2 text-[11.5px] leading-relaxed text-slate-600">이미 쓰고 계신 피클(디온)이에요. 디온에게 오피스 주소를 알려 주면, 아침 브리핑할 때 오늘 일정·할 일은 <b>'사내 채팅방'</b>에 메모로, 대표가 결정할 일은 <b>'대표실 · 내 차례'</b>에 넣어 줄 수 있어요. 하루 한 번만 기록해서 토큰을 더 쓰지 않아요.</p>
+        <div class="prompt-box mt-2" data-prompt="dion"></div>
+        <button type="button" data-action="copy-guide" data-key="dion" class="btn-soft mt-2 w-full">📋 짧은 프롬프트 복사</button>
+      </div>
+
+      <div class="guide-card">
+        <div class="flex items-center gap-2.5">
+          <span class="avatar" style="background:#FDE9F3;color:#D63384">M</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[12.5px] font-extrabold text-slate-800">뮤즈 (Muse) · 인스타 콘텐츠 매니저</p>
+            <p class="text-[10.5px] text-slate-400">작업이 끝났을 때 한 번만 부탁</p>
+          </div>
+          <span class="tag" style="background:#EDE9FE;color:#5F4FC8">토큰 0원 팁</span>
+        </div>
+        <p class="mt-2 text-[11.5px] leading-relaxed text-slate-600">인스타 초안이 완성되면 뮤즈 대화방에 아래 짧은 프롬프트를 붙여넣어 <b>'인스타·뮤즈'</b> 탭에 등록해요. 뮤즈는 24시간 자동 감시가 안 되니, 작업이 끝난 순간에만 한 번 부탁하는 게 가장 경제적이에요. Firebase 주소를 함께 알려 주면 뮤즈가 오피스에 직접 올릴 수 있어요.</p>
+        <div class="prompt-box mt-2" data-prompt="muse"></div>
+        <button type="button" data-action="copy-guide" data-key="muse" class="btn-soft mt-2 w-full">📋 짧은 프롬프트 복사</button>
+      </div>
+
+      <div class="guide-card">
+        <div class="flex items-center gap-2.5">
+          <span class="avatar" style="background:#E3F8EF;color:#0E9F6E">C</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[12.5px] font-extrabold text-slate-800">챗지피티 (ChatGPT) · 내용 더블체크</p>
+            <p class="text-[10.5px] text-slate-400">복사 → 평소 쓰는 ChatGPT 앱에 붙여넣기</p>
+          </div>
+          <span class="tag" style="background:#E3F8EF;color:#0E9F6E">추가 API 없음</span>
+        </div>
+        <p class="mt-2 text-[11.5px] leading-relaxed text-slate-600"><b>'인스타·뮤즈'</b> 탭의 <b>'챗GPT 더블체크용 프롬프트 복사'</b>를 누르고, 평소 쓰는 ChatGPT 앱에 붙여넣기만 하세요. 결과를 보고 초안을 고친 뒤 상태를 '검수완료'로 바꾸면 돼요. 자동 API 호출을 하지 않아 ChatGPT 요금이 따로 들지 않아요.</p>
+        <div class="prompt-box mt-2" data-prompt="gpt"></div>
+        <button type="button" data-action="copy-guide" data-key="gpt" class="btn-soft mt-2 w-full">📋 짧은 프롬프트 복사</button>
+      </div>
+
+      <div class="guide-card">
+        <div class="flex items-center gap-2.5">
+          <span class="avatar" style="background:#E8F0FF;color:#3B6FE0">B</span>
+          <div class="min-w-0 flex-1">
+            <p class="text-[12.5px] font-extrabold text-slate-800">버드 (Naver Bird) · 네이버 블로그·임시저장</p>
+            <p class="text-[10.5px] text-slate-400">주제·키워드 넣고 지시문 복사 → 버드 앱에 붙여넣기</p>
+          </div>
+          <span class="tag" style="background:#E8F0FF;color:#3B6FE0">임시저장 가능</span>
+        </div>
+        <p class="mt-2 text-[11.5px] leading-relaxed text-slate-600"><b>'블로그·버드'</b> 탭에서 주제와 키워드를 넣고 <b>'버드에게 보낼 지시문 복사'</b>를 눌러 네이버 버드 앱에 붙여넣어 주세요. 버드가 글을 쓰고 네이버 블로그 임시저장함까지 저장해 줘요. 발행은 하지 않아요. 외부 자동 호출은 안 되니 이 방식이 가장 확실하고, '버드 알림'으로 매주 반복 지시할 수도 있어요.</p>
+        <div class="prompt-box mt-2" data-prompt="bird"></div>
+        <button type="button" data-action="copy-guide" data-key="bird" class="btn-soft mt-2 w-full">📋 짧은 프롬프트 복사</button>
+      </div>
+
+      <div class="rounded-2xl border border-violet-100 bg-white p-3">
+        <p class="text-[12.5px] font-extrabold text-slate-800">💡 토큰 아끼는 3가지 약속</p>
+        <ol class="mt-1.5 list-decimal space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-600">
+          <li>챗지피티·버드는 자동 호출 대신 <b>복사 → 붙여넣기</b> (추가 토큰 0원)</li>
+          <li>뮤즈는 일이 끝났을 때만 <b>한 번</b> "오피스에 등록해 줘"</li>
+          <li>디온은 매일 아침 브리핑 때 <b>한 번만</b> 기록</li>
+        </ol>
+      </div>
+
+      <button type="button" data-action="guide-to-firebase" class="btn-primary w-full">🔥 Firebase 설정하러 가기 (대표실)</button>
+      <p class="text-center text-[10.5px] leading-relaxed text-slate-400">처음 한 번만 설정하면 이후부터는 자동으로 실시간 연결돼요.</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><div style="padding:20px;text-align:center;font-size:13px;">이 페이지를 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+
+<script type="module">
+/* ============================================================
+   SEYEON AI OFFICE — 정세연 대표의 1인 AI 오피스
+   단일 HTML · Tailwind CDN + Firebase v10 modular SDK (Realtime Database)
+   ============================================================ */
+
+const ROOT = 'aiOffice';
+const FB_VERSION = '10.12.5';
+const STORAGE_KEY = 'aiOfficeStateV2';
+const CONFIG_KEY = 'aiOfficeFirebaseConfigV1';
+
+/* ---------- 상수 ---------- */
+const ASSISTANTS = [
+  { id:'dion', name:'디온 (피클)', short:'디온', role:'일상 팔로우업', letter:'디', emoji:'🗂️',
+    bg:'#EEE9FF', fg:'#6A55D4', dot:'#7C6CF0', grad:'linear-gradient(160deg,#F6F3FF 0%,#EDE7FF 100%)', border:'#DDD4FB' },
+  { id:'muse', name:'뮤즈 (Muse)', short:'뮤즈', role:'인스타 콘텐츠 매니저', letter:'M', emoji:'📸',
+    bg:'#FDE9F3', fg:'#D63384', dot:'#EC4899', grad:'linear-gradient(160deg,#FFF5FA 0%,#FDE9F3 100%)', border:'#FBD0E3' },
+  { id:'gpt', name:'챗지피티 (ChatGPT)', short:'챗지피티', role:'내용 더블체크', letter:'C', emoji:'🤖',
+    bg:'#E3F8EF', fg:'#0E9F6E', dot:'#10B981', grad:'linear-gradient(160deg,#F3FCF8 0%,#E3F8EF 100%)', border:'#BFEFDC' },
+  { id:'bird', name:'버드 (Naver Bird)', short:'버드', role:'네이버 블로그·임시저장', letter:'B', emoji:'🐦',
+    bg:'#E8F0FF', fg:'#3B6FE0', dot:'#3B82F6', grad:'linear-gradient(160deg,#F4F8FF 0%,#E8F0FF 100%)', border:'#C9DCFF' }
+];
+const ASSISTANT_MAP = Object.fromEntries(ASSISTANTS.map(a => [a.id, a]));
+
+const STATUS_META = {
+  working: { label:'일하는 중', color:'#0E9F6E', bg:'#E3F8EF' },
+  waiting: { label:'대기',      color:'#B7720A', bg:'#FFF4DC' },
+  done:    { label:'완료',      color:'#6B6780', bg:'#EFEEF5' }
+};
+const STATUS_CYCLE = ['working', 'waiting', 'done'];
+
+const INSTA_STATUSES = [
+  { id:'작성중',       label:'작성중',       color:'#5F4FC8', bg:'#EDE9FE' },
+  { id:'챗GPT 검수중', label:'챗GPT 검수중', color:'#B7720A', bg:'#FFF4DC' },
+  { id:'검수완료',     label:'검수완료',     color:'#0E9F6E', bg:'#E3F8EF' },
+  { id:'발행완료',     label:'발행완료',     color:'#1D63E0', bg:'#E8F0FF' }
+];
+
+/* 세연 님의 4대 핵심 업무 태그 (공식 명칭: 이음미디어평생교육원) */
+const TAGS = [
+  { id:'dr',      label:'닥터리부트',          bg:'#E3F8EF', fg:'#0E9F6E' },
+  { id:'journal', label:'관악저널',            bg:'#FFF1DE', fg:'#B45309' },
+  { id:'media',   label:'이음미디어',          bg:'#E8F0FF', fg:'#2C5BD8' },
+  { id:'edu',     label:'이음미디어평생교육원', bg:'#EDE9FE', fg:'#5F4FC8' },
+  { id:'etc',     label:'공통',                bg:'#F0EFF5', fg:'#6B6780' }
+];
+const TAG_MAP = Object.fromEntries(TAGS.map(t => [t.id, t]));
+const FILTER_TAGS = TAGS.filter(t => t.id !== 'etc');
+const SELECT_TAGS = [TAG_MAP.etc, ...FILTER_TAGS];
+
+const FB_FIELDS = ['apiKey','authDomain','databaseURL','projectId','storageBucket','messagingSenderId','appId','measurementId'];
+
+const GUIDE_PROMPTS = {
+  dion: "우리 AI 오피스(GitHub Pages 주소)의 '사내 채팅방'에 오늘 일정·할 일을 3줄 메모로 남기고, 내가 결정해야 하는 일은 '대표실 · 내 차례'에 추가해 줘. 업무 태그는 닥터리부트 / 관악저널 / 이음미디어 / 이음미디어평생교육원 중에서 골라 줘.",
+  muse: "방금 만든 인스타 초안을 우리 AI 오피스 '인스타·뮤즈'에 등록해 줘. 제목·본문·업무 태그를 넣고 상태는 '작성중'으로. 발행은 하지 마. 그다음 사내 채팅방에 작업 요약을 메모로 남겨 줘.",
+  gpt: "아래 인스타그램 초안을 올리기 전에 더블체크해 줘. ① 사실과 다른 점 ② 맞춤법·어색한 문장 ③ 'OK' 또는 '수정 필요' 결론 — 항목당 한 줄로만 짧게 답해 줘.\n\n[제목]\n[본문]",
+  bird: "네이버 블로그에 올릴 글을 써서 '임시저장'까지 해 줘. 발행은 하지 마. 주제와 키워드는 내가 붙여넣은 대로, 1,500자 내외·소제목 3~4개·존댓말로 써 줘."
+};
+
+/* ---------- 상태 & UI ---------- */
+let state = null;
+const ui = {
+  tab: 'chat',
+  chatSender: 'ceo', chatTo: 'all', chatKind: 'task',
+  chatFilter: 'all', instaFilter: 'all', blogFilter: 'all', turnFilter: 'all'
+};
+
+let fbCtx = null;      // { app, db, off, config, appMod, dbMod }
+let fbMods = null;     // 동적 import 캐시
+let fbTimer = null;    // 연결 시간 초과 타이머
+let fbConnectSeq = 0;  // 연결 시도 순번 (중복/취소된 이전 시도 무시)
+let connState = 'local'; // 'local' | 'connecting' | 'live' | 'error'
+let connError = '';
+let fbJsonError = '';
+let toastTimer = null;
+
+/* ---------- 유틸 ---------- */
+function esc(v){
+  return String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function uid(){ return Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
+function setText(id, val){ const el = document.getElementById(id); if(el) el.textContent = String(val); }
+function isToday(ts){
+  if(!ts) return false;
+  const d = new Date(ts), n = new Date();
+  return d.getFullYear() === n.getFullYear() && d.getMonth() === n.getMonth() && d.getDate() === n.getDate();
+}
+function fmtTime(ts){
+  if(!ts) return '';
+  const d = new Date(ts);
+  const hm = d.toLocaleTimeString('ko-KR', { hour:'numeric', minute:'2-digit' });
+  if(isToday(ts)) return hm;
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + hm;
+}
+function fmtAgo(ts){
+  if(!ts) return '';
+  const diff = Date.now() - ts;
+  if(diff < 60000) return '방금 전';
+  if(diff < 3600000) return Math.floor(diff / 60000) + '분 전';
+  if(diff < 86400000 && isToday(ts)) return Math.floor(diff / 3600000) + '시간 전';
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+
+function toast(msg, kind){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.className = 'toast show' + (kind === 'warn' ? ' warn' : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = 'toast'; }, 2500);
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(_) {}
+  ta.remove();
+  if(!ok) throw new Error('copy failed');
+}
+async function copyText(text, okMsg){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    } else {
+      fallbackCopy(text);
+    }
+    toast(okMsg || '복사했어요!');
+  }catch(_){
+    try{ fallbackCopy(text); toast(okMsg || '복사했어요!'); }
+    catch(_e){ toast('복사에 실패했어요. 길게 눌러 직접 복사해 주세요.', 'warn'); }
+  }
+}
+
+/* ---------- 상태 생성/정규화/저장 ---------- */
+function emptyState(){
+  const assistants = {};
+  for(const a of ASSISTANTS) assistants[a.id] = { status:'waiting', recent:'', tag:'', updatedAt:0 };
+  return { assistants, messages:{}, instaDrafts:{}, blogDrafts:{}, myTurn:{} };
+}
+
+function sampleState(){
+  const now = Date.now(), min = 60000, hr = 3600000, day = 86400000;
+  const s = emptyState();
+
+  s.assistants.dion = { status:'working',  recent:'관악저널 518호 마감 일정·원고 현황 정리 중', tag:'journal', updatedAt: now - 12*min };
+  s.assistants.muse = { status:'working',  recent:'인스타 초안 「겨울철 두피 건조 관리 3가지」 작성 중', tag:'dr', updatedAt: now - 25*min };
+  s.assistants.gpt  = { status:'done',     recent:'이음미디어평생교육원 1기 모집 공고문 표현 더블체크 완료', tag:'edu', updatedAt: now - 40*min };
+  s.assistants.bird = { status:'working',  recent:'블로그 「이음미디어 새 소식」 임시저장 준비 중', tag:'media', updatedAt: now - 18*min };
+
+  s.messages = {
+    'm-seed-1': { id:'m-seed-1', from:'ceo',  to:'muse', kind:'task', tag:'dr',      text:'이번 주 인스타 주제로 「겨울철 두피 건조 관리 3가지」 초안 올려 줘.', createdAt: now - 3*hr },
+    'm-seed-2': { id:'m-seed-2', from:'muse', to:'ceo',  kind:'memo', tag:'dr',      text:'초안 2편 작성했어요. 「인스타·뮤즈」 탭에 올려 뒀어요!', createdAt: now - 170*min },
+    'm-seed-3': { id:'m-seed-3', from:'ceo',  to:'gpt',  kind:'task', tag:'edu',     text:'이음미디어평생교육원 1기 모집 공고문 표현을 더블체크해 줘.', createdAt: now - 150*min },
+    'm-seed-4': { id:'m-seed-4', from:'ceo',  to:'dion', kind:'task', tag:'journal', text:'관악저널 518호 마감 일정과 원고 현황을 정리해 줘.', createdAt: now - 120*min },
+    'm-seed-5': { id:'m-seed-5', from:'gpt',  to:'ceo',  kind:'memo', tag:'edu',     text:'공고문에서 "보장"은 "지원"으로 바꾸는 게 안전해요. 수정 포인트 3개 정리했어요.', createdAt: now - 110*min },
+    'm-seed-6': { id:'m-seed-6', from:'ceo',  to:'bird', kind:'task', tag:'media',   text:'이음미디어 새 소식을 네이버 블로그 글로 써서 임시저장까지 해 줘.', createdAt: now - 80*min },
+    'm-seed-7': { id:'m-seed-7', from:'dion', to:'ceo',  kind:'memo', tag:'journal', text:'관악저널 518호 원고 3편 입고, 마감은 다음 주 화요일이에요.', createdAt: now - 45*min },
+    'm-seed-8': { id:'m-seed-8', from:'ceo',  to:'dion', kind:'memo', tag:'media',   text:'이음미디어 홈페이지 공지 문구 최신본 확인해 줘.', createdAt: now - 25*min }
+  };
+
+  s.myTurn = {
+    't-seed-1': { id:'t-seed-1', text:'뮤즈가 올린 인스타 초안 「겨울철 두피 건조」 문구 최종 확인', from:'muse', tag:'dr',      done:false, createdAt: now - 165*min },
+    't-seed-2': { id:'t-seed-2', text:'이음미디어평생교육원 1기 모집 공고문 최종 승인', from:'gpt',  tag:'edu',     done:false, createdAt: now - 105*min },
+    't-seed-3': { id:'t-seed-3', text:'관악저널 518호 기자수첩 제목 확정', from:'dion', tag:'journal', done:false, createdAt: now - 40*min },
+    't-seed-4': { id:'t-seed-4', text:'이음미디어 홈페이지 배너 문구 확인', from:'dion', tag:'media', done:true, createdAt: now - 1*day, doneAt: now - 5*hr }
+  };
+
+  s.instaDrafts = {
+    'i-seed-1': { id:'i-seed-1', title:'겨울철 두피 건조, 이렇게 관리해 보세요', tag:'dr', status:'챗GPT 검수중', createdAt: now - 170*min,
+      body:'찬바람이 불면 두피도 얼굴처럼 건조해져요.\n\n오늘은 겨울철 두피 건조를 줄이는 3가지 습관을 정리했어요.\n1. 샴푸는 미지근한 물로, 2분 안에 헹구기\n2. 두피 보습은 세안 직후처럼 바로\n3. 드라이어는 약풍으로, 한곳에 오래 대지 않기\n\n여러분은 어떤 습관을 하고 계세요?' },
+    'i-seed-2': { id:'i-seed-2', title:'관악저널 518호, 구정 소식 미리보기', tag:'journal', status:'작성중', createdAt: now - 1*day,
+      body:'관악저널 518호가 곧 나옵니다.\n이번 호 구정 소식과 우리 동네 이야기를 미리 소개해 드려요.\n\n자세한 내용은 관악저널 홈페이지에서 확인해 주세요.' },
+    'i-seed-3': { id:'i-seed-3', title:'이음미디어평생교육원 1기 수강생 모집', tag:'edu', status:'검수완료', createdAt: now - 2*day,
+      body:'이음미디어평생교육원 1기 수강생을 모집합니다.\n방송스피치·AI 활용·지역 미디어 과정을 만나 보세요.\n\n일정과 신청 방법은 프로필 링크를 확인해 주세요.' },
+    'i-seed-4': { id:'i-seed-4', title:'이음미디어 새 식구를 소개합니다', tag:'media', status:'발행완료', createdAt: now - 3*day,
+      body:'이음미디어에 새 식구가 합류했어요.\n앞으로 더 가까운 지역 소식을 전해 드릴게요.\n\n많이 기대해 주세요!' }
+  };
+
+  s.blogDrafts = {
+    'b-seed-1': { id:'b-seed-1', topic:'겨울철 두피 건조 예방법', keyword:'두피 건조, 겨울 두피 관리, 두피 스케일링', memo:'샵 시술 후기 중심으로', tag:'dr',      saved:false, createdAt: now - 80*min },
+    'b-seed-2': { id:'b-seed-2', topic:'이음미디어평생교육원 1기 과정 소개', keyword:'평생교육, 방송스피치, 이음미디어평생교육원', memo:'', tag:'edu',     saved:true,  createdAt: now - 1*day },
+    'b-seed-3': { id:'b-seed-3', topic:'관악저널 518호 기자수첩 미리보기', keyword:'관악저널, 기자수첩, 지역신문', memo:'', tag:'journal', saved:false, createdAt: now - 2*day },
+    'b-seed-4': { id:'b-seed-4', topic:'이음미디어의 새로운 시작', keyword:'이음미디어, 미디어, 관악', memo:'', tag:'media',   saved:false, createdAt: now - 3*day }
+  };
+
+  return s;
+}
+
+function normalizeState(raw){
+  const out = emptyState();
+  if(!raw || typeof raw !== 'object') return out;
+
+  if(raw.assistants && typeof raw.assistants === 'object'){
+    for(const a of ASSISTANTS){
+      const rv = raw.assistants[a.id];
+      if(rv && typeof rv === 'object'){
+        out.assistants[a.id] = {
+          status: STATUS_CYCLE.includes(rv.status) ? rv.status : 'waiting',
+          recent: typeof rv.recent === 'string' ? rv.recent : '',
+          tag: typeof rv.tag === 'string' ? rv.tag : '',
+          updatedAt: Number(rv.updatedAt) || 0
+        };
+      }
+    }
+  }
+
+  for(const key of ['messages','instaDrafts','blogDrafts','myTurn']){
+    const v = raw[key];
+    if(v && typeof v === 'object'){
+      const obj = {};
+      if(Array.isArray(v)){
+        v.forEach((it, i) => {
+          if(it && typeof it === 'object'){
+            const id = it.id || (key + '-' + i + '-' + (it.createdAt || 0));
+            obj[id] = Object.assign({}, it, { id });
+          }
+        });
+      } else {
+        for(const [id, it] of Object.entries(v)){
+          if(it && typeof it === 'object') obj[id] = Object.assign({}, it, { id: it.id || id });
+        }
+      }
+      out[key] = obj;
+    }
+  }
+  return out;
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === 'object') return normalizeState(parsed);
+    }
+  }catch(_){}
+  const s = sampleState();
+  saveLocalStateWith(s);
+  return s;
+}
+function saveLocalState(){ saveLocalStateWith(state); }
+function saveLocalStateWith(s){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }catch(_){}
+}
+
+/* ---------- 집계 ---------- */
+function counts(){
+  const st = state || emptyState();
+  const working = ASSISTANTS.filter(a => (st.assistants[a.id] || {}).status === 'working').length;
+  const msgs = Object.values(st.messages || {});
+  const todayTaskMsgs = msgs.filter(m => m && m.kind === 'task' && m.from === 'ceo' && isToday(m.createdAt)).length;
+  const todayInsta = Object.values(st.instaDrafts || {}).filter(d => d && isToday(d.createdAt)).length;
+  const todayBlog = Object.values(st.blogDrafts || {}).filter(b => b && isToday(b.createdAt)).length;
+  const pendingTurn = Object.values(st.myTurn || {}).filter(t => t && !t.done).length;
+  const memos = msgs.filter(m => m && m.kind === 'memo').length;
+  return { working, todayTasks: todayTaskMsgs + todayInsta + todayBlog, pendingTurn, memos };
+}
+
+/* ---------- 렌더: 상단 ---------- */
+function renderTop(){
+  const c = counts();
+  setText('sumWorking', c.working);
+  setText('sumTasks', c.todayTasks);
+  setText('mWorking', c.working);
+  setText('mTasks', c.todayTasks);
+  setText('mTurn', c.pendingTurn);
+  setText('mMemo', c.memos);
+}
+
+function renderAssistantList(){
+  const el = document.getElementById('assistantList');
+  if(!el) return;
+  el.innerHTML = ASSISTANTS.map(a => {
+    const st = state.assistants[a.id] || {};
+    const sm = STATUS_META[st.status] || STATUS_META.waiting;
+    return `<button type="button" data-action="cycle-assistant" data-id="${a.id}" class="assistant-row" title="누르면 상태가 바뀌어요 (일하는 중 → 대기 → 완료)">
+      <span class="avatar" style="background:${a.bg};color:${a.fg}">${a.letter}</span>
+      <span class="min-w-0 flex-1">
+        <span class="block truncate text-[13px] font-extrabold text-slate-800">${esc(a.name)}</span>
+        <span class="block truncate text-[10.5px] text-slate-400">${esc(a.role)}</span>
+      </span>
+      <span class="status-pill shrink-0" style="background:${sm.bg};color:${sm.color}">
+        <span class="status-dot ${st.status === 'working' ? 'working-dot' : ''}" style="background:${sm.color}"></span>${sm.label}
+      </span>
+    </button>`;
+  }).join('');
+}
+
+function renderCoreTags(){
+  const el = document.getElementById('coreTagRow');
+  if(!el) return;
+  el.innerHTML = '<span class="text-[10.5px] font-extrabold text-slate-400">핵심 업무</span>' +
+    FILTER_TAGS.map(t => `<span class="tag" style="background:${t.bg};color:${t.fg}">${esc(t.label)}</span>`).join('');
+  const fEl = document.getElementById('floorTagRow');
+  if(fEl){
+    fEl.innerHTML = '<span class="text-[10.5px] font-extrabold text-slate-400">업무 태그</span>' +
+      FILTER_TAGS.map(t => `<span class="tag-sm" style="background:${t.bg};color:${t.fg}">${esc(t.label)}</span>`).join('');
+  }
+}
+
+/* ---------- 렌더: 필터 행 ---------- */
+function renderFilterRow(el, active, scope){
+  if(!el) return;
+  const items = [{ id:'all', label:'전체' }, ...FILTER_TAGS];
+  el.innerHTML = items.map(t =>
+    `<button type="button" data-action="filter" data-scope="${scope}" data-tag="${t.id}" class="filter-chip ${active === t.id ? 'active' : ''}">${esc(t.label)}</button>`
+  ).join('');
+}
+
+/* ---------- 렌더: 사내 채팅방 ---------- */
+function renderChatList(){
+  const frow = document.getElementById('chatFilterRow');
+  if(frow) renderFilterRow(frow, ui.chatFilter, 'chat');
+  const el = document.getElementById('chatList');
+  if(!el) return;
+
+  let list = Object.values(state.messages || {}).filter(m => m && typeof m === 'object');
+  if(ui.chatFilter !== 'all') list = list.filter(m => (m.tag || 'etc') === ui.chatFilter);
+  list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  if(!list.length){
+    el.innerHTML = `<div class="empty">${ui.chatFilter === 'all' ? '아직 대화가 없어요. 첫 메모나 업무 지시를 남겨 보세요.' : '이 업무 태그에 등록된 대화가 없어요.'}</div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(m => {
+    const tag = TAG_MAP[m.tag] || TAG_MAP.etc;
+    const kindLabel = m.kind === 'task' ? '업무 지시' : '메모';
+    const kindCls = m.kind === 'task' ? 'bg-[#EDE9FE] text-[#5F4FC8]' : 'bg-slate-100 text-slate-500';
+    const toLabel = m.to === 'all' ? '전체' : (m.to === 'ceo' ? '정세연 대표' : ((ASSISTANT_MAP[m.to] || {}).short || ''));
+    const delBtn = `<button type="button" data-action="del-message" data-id="${esc(m.id)}" class="msg-del" aria-label="메시지 삭제" title="삭제">✕</button>`;
+
+    if(m.from === 'ceo'){
+      return `<div class="flex justify-end">
+        <div class="min-w-0 max-w-[88%]">
+          <div class="mb-1 flex flex-wrap items-center justify-end gap-1.5 text-[10px] text-slate-400">
+            <span class="rounded-full px-1.5 py-0.5 font-bold ${kindCls}">${kindLabel}</span>
+            <span class="tag-sm" style="background:${tag.bg};color:${tag.fg}">${esc(tag.label)}</span>
+            <span>대표 → ${esc(toLabel)} · ${fmtTime(m.createdAt)}</span>
+            ${delBtn}
+          </div>
+          <div class="rounded-2xl rounded-tr-md bg-gradient-to-br from-[#7C6CF0] to-[#6350C8] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-white shadow-[0_6px_16px_-8px_rgba(99,80,200,.6)]">
+            <p class="whitespace-pre-wrap break-words">${esc(m.text)}</p>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    const a = ASSISTANT_MAP[m.from];
+    if(!a) return '';
+    return `<div class="flex items-start gap-2">
+      <span class="avatar sm mt-0.5 shrink-0" style="background:${a.bg};color:${a.fg}">${a.letter}</span>
+      <div class="min-w-0 max-w-[88%]">
+        <div class="mb-1 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+          <span class="font-bold text-slate-600">${esc(a.short)}</span>
+          <span class="rounded-full px-1.5 py-0.5 font-bold ${kindCls}">${kindLabel}</span>
+          <span class="tag-sm" style="background:${tag.bg};color:${tag.fg}">${esc(tag.label)}</span>
+          <span>→ ${esc(toLabel)} · ${fmtTime(m.createdAt)}</span>
+          ${delBtn}
+        </div>
+        <div class="inline-block rounded-2xl rounded-tl-md border border-slate-100 bg-white px-3.5 py-2.5 text-[12.5px] leading-relaxed text-slate-700 shadow-[0_4px_14px_-10px_rgba(80,60,160,.35)]">
+          <p class="whitespace-pre-wrap break-words">${esc(m.text)}</p>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- 렌더: 전체 평면도 ---------- */
+function pendingTurns(){
+  return Object.values(state.myTurn || {})
+    .filter(t => t && !t.done)
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+function renderFloor(){
+  const el = document.getElementById('floorPlan');
+  if(!el) return;
+  const pending = pendingTurns();
+  const nextTurn = pending[0];
+  const nextTag = nextTurn ? (TAG_MAP[nextTurn.tag] || TAG_MAP.etc) : null;
+
+  let html = '';
+  html += `<div class="ceo-room">
+    <div class="flex items-start justify-between gap-2">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <span class="avatar" style="background:#EDE9FE;color:#5F4FC8">정</span>
+        <div class="min-w-0">
+          <p class="text-[9.5px] font-bold tracking-[0.14em] text-[#7A6BD6]">CEO ROOM · 대표실</p>
+          <p class="text-[14px] font-extrabold text-slate-900">정세연 대표</p>
+          <p class="text-[10.5px] text-slate-500">${pending.length ? '확인 대기 ' + pending.length + '건' : '확인 대기 없음 · 여유로워요'}</p>
+        </div>
+      </div>
+      <div class="ceo-desk-art" aria-hidden="true"><span class="text-[20px]">🖥️</span><span class="text-[16px]">🪴</span><span class="text-[16px]">☕</span></div>
+    </div>`;
+  if(nextTurn){
+    html += `<div class="sticky-note mt-2.5">
+      <span class="text-[13px] leading-none mt-0.5" aria-hidden="true">📝</span>
+      <p class="min-w-0 flex-1 text-[11px] leading-snug text-slate-700"><b>내 차례</b> · ${esc(nextTurn.text)}</p>
+      <span class="tag-sm shrink-0" style="background:${nextTag.bg};color:${nextTag.fg}">${esc(nextTag.label)}</span>
+    </div>`;
+  }
+  html += '</div>';
+
+  html += '<div class="mt-3 grid grid-cols-2 gap-2.5">';
+  for(const a of ASSISTANTS){
+    const st = state.assistants[a.id] || {};
+    const sm = STATUS_META[st.status] || STATUS_META.waiting;
+    const recent = st.recent || '아직 최근 작업이 없어요';
+    const tg = TAG_MAP[st.tag];
+    html += `<button type="button" data-action="desk-chat" data-id="${a.id}" class="desk-card" style="background:${a.grad};border-color:${a.border}" title="${esc(a.name)}에게 채팅 걸기">
+      <div class="flex items-center justify-between gap-1">
+        <span class="status-pill" style="background:${sm.bg};color:${sm.color}"><span class="status-dot ${st.status === 'working' ? 'working-dot' : ''}" style="background:${sm.color}"></span>${sm.label}</span>
+        <span class="text-[9.5px] text-slate-400">${st.updatedAt ? fmtAgo(st.updatedAt) : ''}</span>
+      </div>
+      <div class="desk-scene mt-2" aria-hidden="true">
+        <div class="mini-monitor">${a.emoji}</div>
+        <div class="mini-stand"></div>
+        <div class="mini-desk"></div>
+        <span class="desk-plant">🪴</span>
+      </div>
+      <div class="mt-2 flex items-center gap-1.5">
+        <span class="avatar sm" style="background:${a.bg};color:${a.fg}">${a.letter}</span>
+        <span class="min-w-0 text-left">
+          <span class="block truncate text-[12.5px] font-extrabold text-slate-800">${esc(a.short)}</span>
+          <span class="block truncate text-[9.5px] text-slate-500">${esc(a.role)}</span>
+        </span>
+      </div>
+      <div class="recent-box mt-2">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[9px] font-bold tracking-wide text-slate-400">최근 작업</span>
+          ${tg ? `<span class="tag-sm" style="background:${tg.bg};color:${tg.fg}">${esc(tg.label)}</span>` : ''}
+        </div>
+        <p class="mt-0.5 line-clamp-3 text-[10.5px] leading-snug text-slate-600">${esc(recent)}</p>
+      </div>
+    </button>`;
+  }
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+/* ---------- 렌더: 대표실(내 차례) ---------- */
+function renderMyTurn(){
+  const frow = document.getElementById('turnFilterRow');
+  if(frow) renderFilterRow(frow, ui.turnFilter, 'turn');
+
+  const pendingAll = pendingTurns();
+  const badge = document.getElementById('turnPendingBadge');
+  if(badge){
+    badge.textContent = '확인 대기 ' + pendingAll.length + '건';
+    badge.style.background = pendingAll.length ? '#FFF4DC' : '#E3F8EF';
+    badge.style.color = pendingAll.length ? '#B7720A' : '#0E9F6E';
+  }
+
+  const el = document.getElementById('myTurnList');
+  if(!el) return;
+  let list = Object.values(state.myTurn || {}).filter(t => t && typeof t === 'object');
+  if(ui.turnFilter !== 'all') list = list.filter(t => (t.tag || 'etc') === ui.turnFilter);
+  list.sort((a, b) => (Number(!!a.done) - Number(!!b.done)) || ((b.createdAt || 0) - (a.createdAt || 0)));
+
+  if(!list.length){
+    el.innerHTML = `<div class="empty">${ui.turnFilter === 'all' ? '확인 대기 중인 일이 없어요. 여유롭네요! 🌿' : '이 업무 태그의 항목이 없어요.'}</div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(t => {
+    const tag = TAG_MAP[t.tag] || TAG_MAP.etc;
+    const fromLabel = t.from === 'ceo' ? '직접 추가' : ((ASSISTANT_MAP[t.from] || {}).short || '');
+    return `<div class="flex items-start gap-2.5 rounded-2xl border ${t.done ? 'border-slate-100 bg-slate-50/70' : 'border-[#EFEDF7] bg-white'} p-3">
+      <button type="button" data-action="toggle-myturn" data-id="${esc(t.id)}" class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 text-[10px] font-black ${t.done ? 'border-[#10B981] bg-[#10B981] text-white' : 'border-slate-300 bg-white text-transparent'}" aria-label="${t.done ? '완료 취소' : '완료 표시'}" aria-pressed="${t.done ? 'true' : 'false'}">✓</button>
+      <div class="min-w-0 flex-1">
+        <p class="text-[12.5px] font-semibold leading-snug ${t.done ? 'text-slate-400 line-through' : 'text-slate-800'}">${esc(t.text)}</p>
+        <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-slate-400">
+          <span class="tag-sm" style="background:${tag.bg};color:${tag.fg}">${esc(tag.label)}</span>
+          <span>${esc(fromLabel)} · ${fmtTime(t.createdAt)}</span>
+        </div>
+      </div>
+      <button type="button" data-action="del-myturn" data-id="${esc(t.id)}" class="px-1 text-[12px] text-slate-300 hover:text-rose-400" aria-label="삭제" title="삭제">✕</button>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- 렌더: 인스타·뮤즈 ---------- */
+function buildInstaPrompt(d){
+  return '아래는 내 인스타그램 콘텐츠 초안이야. 올리기 전에 내용을 더블체크해 줘.\n\n' +
+    '[제목] ' + (d.title || '') + '\n' +
+    '[본문]\n' + (d.body || '') + '\n\n' +
+    '아래 3가지만 짧게, 항목당 한 줄로 답해 줘. 길게 설명하지 말 것.\n' +
+    "1. 사실과 다른 점이나 과장된 표현 (있으면 고칠 문장)\n" +
+    '2. 맞춤법·오타·어색한 문장\n' +
+    "3. 결론: 'OK' 또는 '수정 필요' 한 단어\n";
+}
+
+function renderInstaList(){
+  const frow = document.getElementById('instaFilterRow');
+  if(frow) renderFilterRow(frow, ui.instaFilter, 'insta');
+  const el = document.getElementById('instaList');
+  if(!el) return;
+
+  let list = Object.values(state.instaDrafts || {}).filter(d => d && typeof d === 'object');
+  if(ui.instaFilter !== 'all') list = list.filter(d => (d.tag || 'etc') === ui.instaFilter);
+  list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  if(!list.length){
+    el.innerHTML = `<div class="empty">${ui.instaFilter === 'all' ? '아직 등록된 인스타 초안이 없어요. 위에서 첫 초안을 등록해 보세요.' : '이 업무 태그의 초안이 없어요.'}</div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(d => {
+    const tag = TAG_MAP[d.tag] || TAG_MAP.etc;
+    let idx = INSTA_STATUSES.findIndex(s => s.id === d.status);
+    if(idx < 0) idx = 0;
+    const sm = INSTA_STATUSES[idx];
+    const steps = INSTA_STATUSES.map((s, i) => {
+      const cls = i === idx ? 'step current' : (i < idx ? 'step passed' : 'step');
+      return `<button type="button" data-action="set-insta-status" data-id="${esc(d.id)}" data-status="${esc(s.id)}" class="${cls}" title="상태를 '${esc(s.label)}'(으)로 바꾸기">${i < idx ? '✓ ' : ''}${esc(s.label)}</button>` +
+        (i < INSTA_STATUSES.length - 1 ? '<span class="step-line"></span>' : '');
+    }).join('');
+    const body = esc(d.body || '');
+    return `<article class="rounded-2xl border border-[#EFEDF7] bg-white p-3.5 shadow-[0_4px_16px_-14px_rgba(80,60,160,.45)]">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="tag-sm" style="background:${tag.bg};color:${tag.fg}">${esc(tag.label)}</span>
+            <span class="text-[10px] text-slate-400">${fmtTime(d.createdAt)}</span>
+          </div>
+          <p class="mt-1 text-[13px] font-extrabold leading-snug text-slate-800">${esc(d.title || '')}</p>
+        </div>
+        <button type="button" data-action="advance-insta" data-id="${esc(d.id)}" class="status-pill shrink-0" style="background:${sm.bg};color:${sm.color}" title="누르면 다음 단계로 넘어가요"><span class="status-dot" style="background:${sm.color}"></span>${esc(sm.label)} ↻</button>
+      </div>
+      <p class="mt-2 line-clamp-3 whitespace-pre-wrap break-words text-[12px] leading-relaxed text-slate-600">${body}</p>
+      <details class="mt-1">
+        <summary class="cursor-pointer text-[10.5px] font-bold text-[#6D5BD0]">본문 전체 보기</summary>
+        <p class="mt-1.5 whitespace-pre-wrap break-words rounded-xl bg-[#FAF9FE] p-2.5 text-[12px] leading-relaxed text-slate-600">${body}</p>
+      </details>
+      <div class="mt-3 flex flex-wrap items-center gap-1.5">
+        <button type="button" data-action="copy-insta-prompt" data-id="${esc(d.id)}" class="btn-soft">🤖 챗GPT 더블체크용 프롬프트 복사</button>
+        <button type="button" data-action="del-insta" data-id="${esc(d.id)}" class="btn-ghost ml-auto" aria-label="초안 삭제">🗑 삭제</button>
+      </div>
+      <div class="mt-3 flex items-center gap-1 overflow-x-auto no-scrollbar">${steps}</div>
+    </article>`;
+  }).join('');
+}
+
+/* ---------- 렌더: 블로그·버드 ---------- */
+function buildBlogPrompt(b){
+  const kw = (b.keyword && b.keyword.trim()) ? b.keyword.trim() : '(키워드 없음)';
+  const memo = (b.memo && b.memo.trim()) ? '\n- 참고 메모: ' + b.memo.trim() : '';
+  return "네이버 블로그에 올릴 글을 하나 써서 '임시저장'까지 해 줘. 발행은 하지 마.\n" +
+    '- 주제: ' + (b.topic || '') + '\n' +
+    '- 키워드: ' + kw + memo + '\n' +
+    '- 분량: 1,500자 내외, 소제목 3~4개\n' +
+    '- 말투: 존댓말, 실제 경험을 이야기하듯 자연스럽게\n' +
+    '- 글 끝에는 핵심 요약 3줄\n' +
+    '완성하면 네이버 블로그 임시저장함에 저장하고, 저장된 제목을 알려 줘.';
+}
+
+function renderBlogList(){
+  const frow = document.getElementById('blogFilterRow');
+  if(frow) renderFilterRow(frow, ui.blogFilter, 'blog');
+  const el = document.getElementById('blogList');
+  if(!el) return;
+
+  let list = Object.values(state.blogDrafts || {}).filter(b => b && typeof b === 'object');
+  if(ui.blogFilter !== 'all') list = list.filter(b => (b.tag || 'etc') === ui.blogFilter);
+  list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  if(!list.length){
+    el.innerHTML = `<div class="empty">${ui.blogFilter === 'all' ? '아직 네이버 블로그 요청이 없어요. 위에서 주제와 키워드를 넣어 보세요.' : '이 업무 태그의 블로그 요청이 없어요.'}</div>`;
+    return;
+  }
+
+  el.innerHTML = list.map(b => {
+    const tag = TAG_MAP[b.tag] || TAG_MAP.etc;
+    const kws = String(b.keyword || '').split(',').map(s => s.trim()).filter(Boolean);
+    const kwHtml = kws.length
+      ? kws.map(k => `<span class="tag-sm" style="background:#F3F2FA;color:#6B6780">#${esc(k)}</span>`).join('')
+      : '<span class="text-[10px] text-slate-400">키워드 없음</span>';
+    const prompt = buildBlogPrompt(b);
+    return `<article class="rounded-2xl border border-[#EFEDF7] bg-white p-3.5 shadow-[0_4px_16px_-14px_rgba(80,60,160,.45)]">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="tag-sm" style="background:${tag.bg};color:${tag.fg}">${esc(tag.label)}</span>
+            <span class="text-[10px] text-slate-400">${fmtTime(b.createdAt)}</span>
+          </div>
+          <p class="mt-1 text-[13px] font-extrabold leading-snug text-slate-800">${esc(b.topic || '')}</p>
+          <div class="mt-1.5 flex flex-wrap gap-1">${kwHtml}</div>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-1.5">
+        <button type="button" data-action="copy-blog-prompt" data-id="${esc(b.id)}" class="btn-soft">📋 버드에게 보낼 블로그 작성+임시저장 지시문 복사</button>
+        <button type="button" data-action="del-blog" data-id="${esc(b.id)}" class="btn-ghost ml-auto" aria-label="요청 삭제">🗑 삭제</button>
+      </div>
+      <div class="mt-2.5 flex items-center justify-between gap-2">
+        <button type="button" data-action="toggle-blog-saved" data-id="${esc(b.id)}" class="chip ${b.saved ? 'active' : ''}" style="${b.saved ? 'background:#E3F8EF;border-color:#BFEFDC;color:#0E9F6E' : ''}" aria-pressed="${b.saved ? 'true' : 'false'}">${b.saved ? '☑ 임시저장 완료' : '☐ 임시저장 완료'}</button>
+        <span class="text-[10px] text-slate-400">${b.saved ? '버드가 임시저장했어요' : '버드 확인 후 체크'}</span>
+      </div>
+      <details class="mt-2">
+        <summary class="cursor-pointer text-[10.5px] font-bold text-[#6D5BD0]">지시문 미리보기</summary>
+        <pre class="prompt-box mt-1.5 font-sans">${esc(prompt)}</pre>
+      </details>
+    </article>`;
+  }).join('');
+}
+
+/* ---------- 전체 렌더 ---------- */
+function renderAll(){
+  renderTop();
+  renderAssistantList();
+  renderChatList();
+  renderFloor();
+  renderMyTurn();
+  renderInstaList();
+  renderBlogList();
+}
+
+/* ---------- 탭 ---------- */
+function setTab(tab, opts){
+  ui.tab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.dataset.pane !== tab));
+  const btn = document.querySelector('.tab-btn[data-tab="' + tab + '"]');
+  if(btn && btn.scrollIntoView) btn.scrollIntoView({ inline:'center', block:'nearest' });
+  renderAll();
+  if(opts && opts.scroll){
+    const bar = document.getElementById('tabBar');
+    if(bar && bar.scrollIntoView) bar.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+}
+
+function setFilter(scope, tag){
+  if(scope === 'chat'){ ui.chatFilter = tag; renderChatList(); }
+  else if(scope === 'insta'){ ui.instaFilter = tag; renderInstaList(); }
+  else if(scope === 'blog'){ ui.blogFilter = tag; renderBlogList(); }
+  else if(scope === 'turn'){ ui.turnFilter = tag; renderMyTurn(); }
+}
+
+/* ---------- Firebase ---------- */
+function handleFbError(err){
+  clearFbTimer();
+  const msg = err && (err.message || err.code) ? String(err.message || err.code) : String(err);
+  connError = msg;
+  connState = 'error';
+  console.warn('[ai-office] Firebase connection error:', err);
+  updateConnUI();
+  const low = msg.toLowerCase();
+  let tip = '설정값과 인터넷 연결을 확인한 뒤 [저장하고 연결]을 다시 눌러 주세요.';
+  if(low.indexOf('permission') >= 0 || low.indexOf('denied') >= 0){
+    tip = "Realtime Database '규칙'에서 읽기·쓰기가 막혀 있어요. 파이어베이스 콘솔 → Realtime Database → 규칙을 확인해 주세요.";
+  } else if(low.indexOf('api-key') >= 0 || low.indexOf('api key') >= 0){
+    tip = 'apiKey가 올바르지 않아요. 파이어베이스 프로젝트 설정의 웹 앱 설정값을 다시 복사해 주세요.';
+  } else if(low.indexOf('databaseurl') >= 0 || low.indexOf('404') >= 0 || low.indexOf('not found') >= 0 || low.indexOf('초과') >= 0 || low.indexOf('주소') >= 0){
+    tip = 'databaseURL이 맞는지 확인해 주세요. 파이어베이스 콘솔 → Realtime Database → 데이터 탭 맨 위의 주소를 그대로 붙여넣어 주세요.';
+  } else if(low.indexOf('failed to fetch') >= 0 || low.indexOf('network') >= 0 || low.indexOf('인터넷') >= 0){
+    tip = '인터넷 연결이나 네트워크 상태를 확인해 주세요.';
+  }
+  setFbMsg('연결 실패: ' + msg + ' — ' + tip, 'err');
+}
+
+function updateConnUI(){
+  let cls = 'local', label = '로컬 미리보기';
+  if(connState === 'live'){ cls = 'live'; label = '실시간 연결'; }
+  else if(connState === 'connecting'){ cls = 'connecting'; label = '연결 중…'; }
+
+  const badge = document.getElementById('connBadge');
+  if(badge) badge.className = 'conn-badge mt-0.5 shrink-0 ' + cls;
+  setText('connBadgeText', label);
+
+  const pill = document.getElementById('fbStatusPill');
+  if(pill){
+    let pmeta = { cls:'local', label:'로컬 미리보기' };
+    if(connState === 'live') pmeta = { cls:'live', label:'실시간 연결' };
+    else if(connState === 'connecting') pmeta = { cls:'connecting', label:'연결 중…' };
+    else if(connState === 'error') pmeta = { cls:'local', label:'연결 실패' };
+    pill.className = 'conn-badge shrink-0 ' + pmeta.cls;
+    pill.innerHTML = '<span class="conn-dot"></span>' + pmeta.label;
+  }
+
+  const info = document.getElementById('fbConnInfo');
+  if(info){
+    if(connState === 'live' && fbCtx){
+      info.className = 'mt-2 rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-2 text-[11px] font-bold leading-relaxed text-emerald-700';
+      info.innerHTML = '● 실시간 연결 중 · 프로젝트 <b>' + esc((fbCtx.config && fbCtx.config.projectId) || '-') + '</b> · 저장 경로 <code>/' + ROOT + '</code>';
+    } else if(connState === 'connecting'){
+      info.className = 'mt-2 rounded-xl border border-amber-100 bg-amber-50 px-3 py-2 text-[11px] font-bold leading-relaxed text-amber-700';
+      info.textContent = 'Firebase에 연결하는 중이에요…';
+    } else if(connState === 'error'){
+      info.className = 'mt-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-bold leading-relaxed text-slate-500';
+      info.textContent = '로컬 미리보기로 동작 중이에요 · Firebase 연결 실패';
+    } else {
+      info.className = 'hidden';
+      info.textContent = '';
+    }
+  }
+
+  const dis = document.getElementById('fbDisconnectBtn');
+  if(dis){
+    let saved = false;
+    try{ saved = !!localStorage.getItem(CONFIG_KEY); }catch(_){}
+    dis.classList.toggle('hidden', !saved);
+  }
+}
+
+function disconnectFirebase(){
+  fbConnectSeq++;
+  clearFbTimer();
+  if(fbCtx){
+    try{ if(typeof fbCtx.off === 'function') fbCtx.off(); }catch(_){}
+    try{ if(fbCtx.appMod && typeof fbCtx.appMod.deleteApp === 'function') fbCtx.appMod.deleteApp(fbCtx.app).catch(() => {}); }catch(_){}
+    fbCtx = null;
+  }
+}
+
+async function connectFirebase(config){
+  disconnectFirebase();
+  const seq = fbConnectSeq;
+  connState = 'connecting'; connError = '';
+  updateConnUI();
+  setFbMsg('Firebase에 연결하는 중이에요…', 'info');
+  try{
+    if(!config.databaseURL) throw new Error('databaseURL이 비어 있어요.');
+    await probeDatabaseUrl(config.databaseURL);
+    if(seq !== fbConnectSeq) return;
+    if(!fbMods){
+      const appMod = await import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-app.js');
+      const dbMod  = await import('https://www.gstatic.com/firebasejs/' + FB_VERSION + '/firebase-database.js');
+      fbMods = { appMod, dbMod };
+    }
+    if(seq !== fbConnectSeq) return;
+    const appMod = fbMods.appMod, dbMod = fbMods.dbMod;
+    const appCfg = {};
+    for(const k of FB_FIELDS){ if(typeof config[k] === 'string' && config[k].trim()) appCfg[k] = config[k].trim(); }
+    const app = appMod.initializeApp(appCfg, 'ai-office-' + Date.now());
+    const db = dbMod.getDatabase(app);
+    const rootRef = dbMod.ref(db, ROOT);
+
+    const off = dbMod.onValue(rootRef,
+      (snap) => {
+        if(seq !== fbConnectSeq) return;
+        const val = snap.val();
+        if(val && typeof val === 'object'){
+          state = normalizeState(val);
+          saveLocalState();
+        } else {
+          // DB가 비어 있으면 지금의 로컬 데이터(샘플 포함)를 씨앗으로 올린다
+          try{
+            const p = dbMod.set(rootRef, JSON.parse(JSON.stringify(state)));
+            if(p && typeof p.catch === 'function') p.catch((e) => handleFbError(e));
+          }
+          catch(e){ handleFbError(e); return; }
+        }
+        connState = 'live'; connError = '';
+        clearFbTimer();
+        updateConnUI();
+        renderAll();
+        setFbMsg('실시간 연결됐어요! 이제 모든 기기에서 상태·채팅·초안이 함께 바뀝니다.', 'ok');
+      },
+      (err) => { if(seq === fbConnectSeq) handleFbError(err); }
+    );
+
+    if(seq !== fbConnectSeq){
+      try{ off(); }catch(_){}
+      try{ appMod.deleteApp(app).catch(() => {}); }catch(_){}
+      return;
+    }
+
+    fbCtx = { app, db, off, config: appCfg, appMod, dbMod };
+    clearFbTimer();
+    fbTimer = setTimeout(() => {
+      if(seq === fbConnectSeq && connState !== 'live'){
+        handleFbError(new Error('연결 시간이 초과됐어요. databaseURL이 정확한지 확인해 주세요.'));
+      }
+    }, 10000);
+    updateConnUI();
+  }catch(err){
+    if(seq === fbConnectSeq) handleFbError(err);
+  }
+}
+
+function clearFbTimer(){ if(fbTimer){ clearTimeout(fbTimer); fbTimer = null; } }
+
+/* databaseURL이 실제로 존재하는 Realtime Database 주소인지 먼저 확인 (실패를 빠르게 알려 주기 위함) */
+async function probeDatabaseUrl(databaseURL){
+  const base = String(databaseURL || '').replace(/\/+$/, '');
+  let target;
+  try{ target = new URL(base + '/.json?shallow=true'); }
+  catch(_){ throw new Error('databaseURL 형식이 올바르지 않아요.'); }
+  if(target.protocol !== 'https:') throw new Error('databaseURL은 https:// 로 시작해야 해요.');
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 6000);
+  let res;
+  try{
+    res = await fetch(target.href, { method:'GET', signal: ctrl.signal, cache:'no-store' });
+  }catch(_){
+    clearTimeout(t);
+    throw new Error('databaseURL 주소에 연결하지 못했어요. 인터넷 연결과 databaseURL을 확인해 주세요.');
+  }
+  clearTimeout(t);
+  if(res.status === 404){
+    throw new Error('databaseURL(404)을 찾을 수 없어요. Realtime Database 데이터 탭 맨 위의 주소를 그대로 넣어 주세요.');
+  }
+  return true;
+}
+
+/* 로컬에서 바뀐 내용을 실시간 DB로 반영 (여러 경로 한 번에) */
+async function pushUpdates(updates){
+  if(connState !== 'live' || !fbCtx) return;
+  const dbMod = fbCtx.dbMod, db = fbCtx.db;
+  const payload = {};
+  for(const rel of Object.keys(updates)) payload[ROOT + '/' + rel] = updates[rel];
+  try{
+    await dbMod.update(dbMod.ref(db), payload);
+  }catch(err){
+    handleFbError(err);
+    toast('Firebase에 저장하지 못했어요. 연결 상태를 확인해 주세요.', 'warn');
+  }
+}
+
+function parseFirebaseConfigText(raw){
+  let s = String(raw || '').trim();
+  if(!s) throw new Error('붙여넣은 설정값이 비어 있어요.');
+  const a = s.indexOf('{'), b = s.lastIndexOf('}');
+  if(a === -1 || b === -1 || b <= a) throw new Error('{ … } 형태의 firebaseConfig를 찾지 못했어요. 코드를 통째로 붙여넣어 주세요.');
+  let body = s.slice(a, b + 1);
+  body = body.split('\n').filter(line => !/^\s*\/\//.test(line)).join('\n');
+
+  let obj = null;
+  try{ obj = JSON.parse(body); }catch(_){}
+  if(!obj){
+    try{ obj = JSON.parse(jsObjectToJson(body)); }
+    catch(_){ throw new Error('설정값을 읽지 못했어요. firebaseConfig 안의 내용을 그대로 붙여넣어 주세요.'); }
+  }
+  if(!obj || typeof obj !== 'object') throw new Error('설정값을 읽지 못했어요.');
+  const out = {};
+  for(const k of FB_FIELDS){
+    if(typeof obj[k] === 'string' && obj[k].trim()) out[k] = obj[k].trim();
+  }
+  if(!Object.keys(out).length) throw new Error('firebaseConfig 안에서 apiKey·projectId 같은 값을 찾지 못했어요.');
+  return out;
+}
+
+/* JS 객체 리터럴(const firebaseConfig = {...})을 JSON으로 바꾸는 작은 변환기 */
+function jsObjectToJson(src){
+  let out = '', i = 0;
+  while(i < src.length){
+    const ch = src[i];
+    if(ch === '"'){
+      out += ch; i++;
+      while(i < src.length){
+        const c = src[i];
+        out += c;
+        if(c === '\\' && i + 1 < src.length){ out += src[i + 1]; i += 2; continue; }
+        i++;
+        if(c === '"') break;
+      }
+      continue;
+    }
+    if(ch === "'"){
+      let str = ''; i++;
+      while(i < src.length){
+        const c = src[i];
+        if(c === '\\'){
+          const n = src[i + 1];
+          if(n === "'"){ str += "'"; i += 2; continue; }
+          str += (n === undefined ? '' : n);
+          i += 2; continue;
+        }
+        i++;
+        if(c === "'") break;
+        str += c;
+      }
+      out += JSON.stringify(str);
+      continue;
+    }
+    if(/[A-Za-z_$]/.test(ch)){
+      let j = i;
+      while(j < src.length && /[A-Za-z0-9_$]/.test(src[j])) j++;
+      const word = src.slice(i, j);
+      let k = j;
+      while(k < src.length && /\s/.test(src[k])) k++;
+      let p = out.length - 1;
+      while(p >= 0 && /\s/.test(out[p])) p--;
+      const prev = p >= 0 ? out[p] : '';
+      if(src[k] === ':' && (prev === '{' || prev === ',')){
+        out += '"' + word + '"';
+        i = j;
+        continue;
+      }
+      out += word;
+      i = j;
+      continue;
+    }
+    if(ch === ','){
+      let k = i + 1;
+      while(k < src.length && /\s/.test(src[k])) k++;
+      if(src[k] === '}' || src[k] === ']'){ i++; continue; }
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
+function writeFbFields(cfg){
+  for(const k of FB_FIELDS){
+    const el = document.getElementById('fb_' + k);
+    if(el) el.value = (cfg && typeof cfg[k] === 'string') ? cfg[k] : '';
+  }
+}
+function readFbFields(){
+  const cfg = {};
+  for(const k of FB_FIELDS){
+    const el = document.getElementById('fb_' + k);
+    if(el && el.value.trim()) cfg[k] = el.value.trim();
+  }
+  return cfg;
+}
+
+function setFbMsg(text, kind){
+  const el = document.getElementById('fbMessage');
+  if(!el) return;
+  if(!text){ el.className = 'hidden mt-2'; el.textContent = ''; return; }
+  const map = {
+    ok:   'border border-emerald-100 bg-emerald-50 text-emerald-700',
+    err:  'border border-rose-100 bg-rose-50 text-rose-600',
+    warn: 'border border-amber-100 bg-amber-50 text-amber-700',
+    info: 'border border-slate-100 bg-slate-50 text-slate-600'
+  };
+  el.className = 'mt-2 rounded-xl px-3 py-2 text-[11px] font-semibold leading-relaxed ' + (map[kind] || map.info);
+  el.textContent = text;
+}
+
+function applyParsedConfig(cfg){
+  for(const k of FB_FIELDS){
+    if(k === 'databaseURL') continue;
+    const el = document.getElementById('fb_' + k);
+    if(el) el.value = cfg[k] || '';
+  }
+  const dbEl = document.getElementById('fb_databaseURL');
+  const sug = document.getElementById('fbSuggest');
+  if(!dbEl) return;
+  if(cfg.databaseURL){
+    dbEl.value = cfg.databaseURL;
+    if(sug) sug.classList.add('hidden');
+    setFbMsg('설정값을 읽었어요. 이제 [저장하고 연결]을 눌러 주세요.', 'ok');
+  } else if(cfg.projectId){
+    const guess = 'https://' + cfg.projectId + '-default-rtdb.firebaseio.com';
+    dbEl.placeholder = guess;
+    if(sug){
+      const btn = sug.querySelector('button');
+      if(btn) btn.textContent = '기본 URL 채우기: ' + guess;
+      sug.dataset.url = guess;
+      sug.classList.remove('hidden');
+    }
+    setFbMsg('설정값을 읽었어요. 다만 databaseURL이 없어요 — Realtime Database "데이터" 탭의 주소를 넣어 주세요. (기본 리전이면 아래 버튼으로 채울 수 있어요)', 'warn');
+  } else {
+    setFbMsg('설정값을 읽었어요. databaseURL을 확인해 주세요.', 'warn');
+  }
+}
+
+function onFbJsonInput(){
+  const el = document.getElementById('fbJson');
+  if(!el) return;
+  const raw = el.value.trim();
+  fbJsonError = '';
+  if(!raw){
+    const sug = document.getElementById('fbSuggest');
+    if(sug) sug.classList.add('hidden');
+    setFbMsg('', 'info');
+    return;
+  }
+  try{
+    const cfg = parseFirebaseConfigText(raw);
+    applyParsedConfig(cfg);
+  }catch(err){
+    fbJsonError = err.message || '설정값을 읽지 못했어요.';
+    setFbMsg(fbJsonError, 'err');
+  }
+}
+
+function fillDefaultDbUrl(){
+  const sug = document.getElementById('fbSuggest');
+  const dbEl = document.getElementById('fb_databaseURL');
+  if(!sug || !dbEl) return;
+  if(sug.dataset.url){ dbEl.value = sug.dataset.url; }
+  sug.classList.add('hidden');
+  setFbMsg('databaseURL을 채웠어요. 아시아 리전이면 콘솔에 적힌 주소로 바꿔 주세요.', 'info');
+}
+
+async function fbSave(){
+  const jsonEl = document.getElementById('fbJson');
+  if(jsonEl && jsonEl.value.trim()){
+    try{
+      const cfg = parseFirebaseConfigText(jsonEl.value);
+      fbJsonError = '';
+      applyParsedConfig(cfg);
+    }catch(err){
+      fbJsonError = err.message || '설정값을 읽지 못했어요.';
+      setFbMsg(fbJsonError, 'err');
+      return;
+    }
+  }
+  const cfg = readFbFields();
+  const missing = ['apiKey','projectId','databaseURL'].filter(k => !cfg[k]);
+  if(missing.length){
+    setFbMsg('필수 값이 비어 있어요: ' + missing.join(', ') + ' — apiKey·projectId·databaseURL을 넣어 주세요. (databaseURL은 Realtime Database "데이터" 탭 맨 위 주소)', 'err');
+    return;
+  }
+  if(!/^https:\/\//i.test(cfg.databaseURL)){
+    setFbMsg('databaseURL은 https:// 로 시작하는 주소여야 해요. 예) https://my-office-default-rtdb.firebaseio.com', 'err');
+    return;
+  }
+  try{ localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); }catch(_){}
+  await connectFirebase(cfg);
+}
+
+function fbDisconnect(){
+  if(!confirm('Firebase 연결을 해제하고 로컬 미리보기로 돌아갈까요?\n(이 브라우저에 저장된 데이터는 그대로 남아요)')) return;
+  try{ localStorage.removeItem(CONFIG_KEY); }catch(_){}
+  disconnectFirebase();
+  connState = 'local'; connError = '';
+  const fbJsonEl = document.getElementById('fbJson');
+  if(fbJsonEl) fbJsonEl.value = '';
+  writeFbFields(null);
+  const sug = document.getElementById('fbSuggest');
+  if(sug) sug.classList.add('hidden');
+  updateConnUI();
+  setFbMsg('연결을 해제했어요. 지금은 이 브라우저에만 저장되는 로컬 미리보기 모드예요.', 'info');
+}
+
+/* ---------- 동작: 비서 / 채팅 ---------- */
+function cycleAssistant(id){
+  if(!state.assistants[id]) return;
+  const cur = state.assistants[id].status || 'waiting';
+  const next = STATUS_CYCLE[(STATUS_CYCLE.indexOf(cur) + 1) % STATUS_CYCLE.length];
+  const now = Date.now();
+  state.assistants[id].status = next;
+  state.assistants[id].updatedAt = now;
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['assistants/' + id + '/status'] = next;
+  updates['assistants/' + id + '/updatedAt'] = now;
+  pushUpdates(updates);
+}
+
+function deskChat(id){
+  if(!ASSISTANT_MAP[id]) return;
+  ui.chatSender = 'ceo';
+  ui.chatTo = id;
+  ui.chatKind = 'task';
+  setTab('chat', { scroll: true });
+  syncChatCompose();
+  const ta = document.getElementById('chatInput');
+  if(ta) setTimeout(() => { try{ ta.focus({ preventScroll: true }); }catch(_){} }, 300);
+}
+
+function addMessage(){
+  const input = document.getElementById('chatInput');
+  const text = (input.value || '').trim();
+  if(!text){ toast('메모나 업무 지시 내용을 적어 주세요', 'warn'); input.focus(); return; }
+  const from = ui.chatSender, kind = ui.chatKind;
+  const to = from === 'ceo' ? ui.chatTo : 'ceo';
+  const tagEl = document.getElementById('chatTag');
+  const tag = (tagEl && tagEl.value) || 'etc';
+  const now = Date.now();
+  const id = 'm-' + uid();
+  const msg = { id, from, to, kind, tag, text: text.slice(0, 1000), createdAt: now };
+
+  state.messages[id] = msg;
+  const updates = {};
+  updates['messages/' + id] = msg;
+
+  if(kind === 'task' && from === 'ceo'){
+    const targets = to === 'all' ? ASSISTANTS.map(a => a.id) : [to];
+    for(const tid of targets){
+      if(!state.assistants[tid]) continue;
+      const shortText = text.length > 90 ? text.slice(0, 90) + '…' : text;
+      state.assistants[tid].status = 'working';
+      state.assistants[tid].recent = shortText;
+      state.assistants[tid].tag = tag;
+      state.assistants[tid].updatedAt = now;
+      updates['assistants/' + tid + '/status'] = 'working';
+      updates['assistants/' + tid + '/recent'] = shortText;
+      updates['assistants/' + tid + '/tag'] = tag;
+      updates['assistants/' + tid + '/updatedAt'] = now;
+    }
+  }
+
+  input.value = '';
+  saveLocalState();
+  renderAll();
+  pushUpdates(updates);
+  toast(kind === 'task' ? '업무 지시를 등록했어요' : '메모를 남겼어요');
+}
+
+function delMessage(id){
+  if(!state.messages[id]) return;
+  if(!confirm('이 메시지를 삭제할까요?')) return;
+  delete state.messages[id];
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['messages/' + id] = null;
+  pushUpdates(updates);
+  toast('메시지를 삭제했어요');
+}
+
+/* ---------- 동작: 대표실(내 차례) ---------- */
+function addMyTurn(){
+  const input = document.getElementById('myTurnInput');
+  const text = (input.value || '').trim();
+  if(!text){ toast('확인할 항목을 적어 주세요', 'warn'); input.focus(); return; }
+  const fromEl = document.getElementById('myTurnFrom');
+  const tagEl = document.getElementById('myTurnTag');
+  const id = 't-' + uid();
+  const item = {
+    id,
+    text: text.slice(0, 200),
+    from: (fromEl && fromEl.value) || 'ceo',
+    tag: (tagEl && tagEl.value) || 'etc',
+    done: false,
+    createdAt: Date.now()
+  };
+  state.myTurn[id] = item;
+  input.value = '';
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['myTurn/' + id] = item;
+  pushUpdates(updates);
+  toast("'내 차례'에 추가했어요");
+}
+
+function toggleMyTurn(id){
+  const t = state.myTurn[id];
+  if(!t) return;
+  t.done = !t.done;
+  if(t.done) t.doneAt = Date.now(); else delete t.doneAt;
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['myTurn/' + id + '/done'] = t.done;
+  updates['myTurn/' + id + '/doneAt'] = t.done ? t.doneAt : null;
+  pushUpdates(updates);
+  if(t.done) toast('확인 완료로 표시했어요 ✓');
+}
+
+function delMyTurn(id){
+  if(!state.myTurn[id]) return;
+  if(!confirm("이 '내 차례' 항목을 삭제할까요?")) return;
+  delete state.myTurn[id];
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['myTurn/' + id] = null;
+  pushUpdates(updates);
+  toast('항목을 삭제했어요');
+}
+
+/* ---------- 동작: 인스타·뮤즈 ---------- */
+function addInsta(){
+  const titleEl = document.getElementById('instaTitle');
+  const bodyEl = document.getElementById('instaBody');
+  const tagEl = document.getElementById('instaTag');
+  const title = (titleEl.value || '').trim();
+  const body = (bodyEl.value || '').trim();
+  if(!title){ toast('제목을 적어 주세요', 'warn'); titleEl.focus(); return; }
+  if(!body){ toast('본문을 적어 주세요', 'warn'); bodyEl.focus(); return; }
+  const id = 'i-' + uid();
+  const item = { id, title: title.slice(0, 120), body: body.slice(0, 1800), tag: (tagEl && tagEl.value) || 'etc', status: '작성중', createdAt: Date.now() };
+  state.instaDrafts[id] = item;
+  titleEl.value = ''; bodyEl.value = '';
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['instaDrafts/' + id] = item;
+  pushUpdates(updates);
+  toast('인스타 초안을 등록했어요');
+}
+
+function setInstaStatus(id, status){
+  const d = state.instaDrafts[id];
+  if(!d) return;
+  if(!INSTA_STATUSES.some(s => s.id === status)) return;
+  if(d.status === status) return;
+  d.status = status;
+  d.updatedAt = Date.now();
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['instaDrafts/' + id + '/status'] = status;
+  updates['instaDrafts/' + id + '/updatedAt'] = d.updatedAt;
+  pushUpdates(updates);
+  toast("검수 상태를 '" + status + "'(으)로 바꿨어요");
+}
+
+function advanceInsta(id){
+  const d = state.instaDrafts[id];
+  if(!d) return;
+  let idx = INSTA_STATUSES.findIndex(s => s.id === d.status);
+  if(idx < 0) idx = 0;
+  const next = INSTA_STATUSES[(idx + 1) % INSTA_STATUSES.length].id;
+  setInstaStatus(id, next);
+}
+
+function copyInstaPrompt(id){
+  const d = state.instaDrafts[id];
+  if(!d) return;
+  copyText(buildInstaPrompt(d), '챗GPT 더블체크용 프롬프트를 복사했어요! ChatGPT에 붙여넣어 주세요.');
+}
+
+function delInsta(id){
+  if(!state.instaDrafts[id]) return;
+  if(!confirm('이 인스타 초안을 삭제할까요?')) return;
+  delete state.instaDrafts[id];
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['instaDrafts/' + id] = null;
+  pushUpdates(updates);
+  toast('초안을 삭제했어요');
+}
+
+/* ---------- 동작: 블로그·버드 ---------- */
+function addBlog(){
+  const topicEl = document.getElementById('blogTopic');
+  const topic = (topicEl.value || '').trim();
+  if(!topic){ toast('주제를 적어 주세요', 'warn'); topicEl.focus(); return; }
+  const kwEl = document.getElementById('blogKeyword');
+  const memoEl = document.getElementById('blogMemo');
+  const tagEl = document.getElementById('blogTag');
+  const id = 'b-' + uid();
+  const item = {
+    id,
+    topic: topic.slice(0, 120),
+    keyword: ((kwEl && kwEl.value) || '').trim().slice(0, 160),
+    memo: ((memoEl && memoEl.value) || '').trim().slice(0, 160),
+    tag: (tagEl && tagEl.value) || 'etc',
+    saved: false,
+    createdAt: Date.now()
+  };
+  state.blogDrafts[id] = item;
+  topicEl.value = '';
+  if(kwEl) kwEl.value = '';
+  if(memoEl) memoEl.value = '';
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['blogDrafts/' + id] = item;
+  pushUpdates(updates);
+  toast('블로그 요청을 추가했어요');
+}
+
+function copyBlogPrompt(id){
+  const b = state.blogDrafts[id];
+  if(!b) return;
+  copyText(buildBlogPrompt(b), '버드에게 보낼 블로그 작성+임시저장 지시문을 복사했어요! 버드 앱에 붙여넣어 주세요.');
+}
+
+function toggleBlogSaved(id){
+  const b = state.blogDrafts[id];
+  if(!b) return;
+  b.saved = !b.saved;
+  if(b.saved) b.savedAt = Date.now(); else delete b.savedAt;
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['blogDrafts/' + id + '/saved'] = b.saved;
+  updates['blogDrafts/' + id + '/savedAt'] = b.saved ? b.savedAt : null;
+  pushUpdates(updates);
+  toast(b.saved ? '임시저장 완료로 체크했어요 ✓' : '임시저장 체크를 해제했어요');
+}
+
+function delBlog(id){
+  if(!state.blogDrafts[id]) return;
+  if(!confirm('이 블로그 요청을 삭제할까요?')) return;
+  delete state.blogDrafts[id];
+  saveLocalState();
+  renderAll();
+  const updates = {};
+  updates['blogDrafts/' + id] = null;
+  pushUpdates(updates);
+  toast('요청을 삭제했어요');
+}
+
+/* ---------- 모달 ---------- */
+function openGuide(){
+  const m = document.getElementById('guideModal');
+  if(m) m.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closeGuide(){
+  const m = document.getElementById('guideModal');
+  if(m) m.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+/* ---------- 채팅 작성 UI ---------- */
+function buildChatChips(){
+  const senderRow = document.getElementById('chatSenderRow');
+  const toRow = document.getElementById('chatToRow');
+  if(senderRow){
+    senderRow.innerHTML = '<button type="button" data-action="chat-sender" data-id="ceo" class="chip">정세연 대표</button>' +
+      ASSISTANTS.map(a => `<button type="button" data-action="chat-sender" data-id="${a.id}" class="chip">${esc(a.short)}</button>`).join('');
+  }
+  if(toRow){
+    toRow.innerHTML = '<button type="button" data-action="chat-to" data-id="all" class="chip">전체</button>' +
+      ASSISTANTS.map(a => `<button type="button" data-action="chat-to" data-id="${a.id}" class="chip">${esc(a.short)}</button>`).join('');
+  }
+}
+
+function syncChatCompose(){
+  document.querySelectorAll('[data-action="chat-sender"]').forEach(b => b.classList.toggle('active', b.dataset.id === ui.chatSender));
+  document.querySelectorAll('[data-action="chat-to"]').forEach(b => b.classList.toggle('active', b.dataset.id === ui.chatTo));
+  document.querySelectorAll('[data-action="chat-kind"]').forEach(b => b.classList.toggle('active', b.dataset.kind === ui.chatKind));
+
+  const toWrap = document.getElementById('chatToWrap');
+  const toHint = document.getElementById('chatToHint');
+  if(toWrap && toHint){
+    if(ui.chatSender === 'ceo'){ toWrap.classList.remove('hidden'); toHint.classList.add('hidden'); }
+    else { toWrap.classList.add('hidden'); toHint.classList.remove('hidden'); toHint.textContent = '→ 받는 사람: 정세연 대표'; }
+  }
+  const ta = document.getElementById('chatInput');
+  if(ta){
+    ta.placeholder = ui.chatKind === 'task'
+      ? (ui.chatSender === 'ceo' ? '예) 이번 주 인스타 초안 「겨울 두피 관리」 올려 줘' : '예) 맡은 일 진행 상황을 보고할게요')
+      : '예) 참고할 메모를 남겨 주세요';
+  }
+}
+
+function buildTagSelects(){
+  document.querySelectorAll('select.tag-select').forEach(sel => {
+    sel.innerHTML = SELECT_TAGS.map(t => `<option value="${t.id}">${esc(t.label)}</option>`).join('');
+    sel.value = 'etc';
+  });
+}
+
+/* ---------- 이벤트 ---------- */
+function bindEvents(){
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if(!el) return;
+    const action = el.dataset.action;
+    switch(action){
+      case 'tab': setTab(el.dataset.tab); break;
+      case 'open-guide': openGuide(); break;
+      case 'close-guide': closeGuide(); break;
+      case 'guide-to-firebase':
+        closeGuide(); setTab('ceo');
+        setTimeout(() => { const c = document.getElementById('fbCard'); if(c) c.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80);
+        break;
+      case 'go-firebase':
+        setTab('ceo');
+        setTimeout(() => { const c = document.getElementById('fbCard'); if(c) c.scrollIntoView({ behavior:'smooth', block:'start' }); }, 80);
+        break;
+      case 'cycle-assistant': cycleAssistant(el.dataset.id); break;
+      case 'desk-chat': deskChat(el.dataset.id); break;
+      case 'chat-sender': ui.chatSender = el.dataset.id; syncChatCompose(); break;
+      case 'chat-to': ui.chatTo = el.dataset.id; syncChatCompose(); break;
+      case 'chat-kind': ui.chatKind = el.dataset.kind; syncChatCompose(); break;
+      case 'add-message': addMessage(); break;
+      case 'del-message': delMessage(el.dataset.id); break;
+      case 'add-myturn': addMyTurn(); break;
+      case 'toggle-myturn': toggleMyTurn(el.dataset.id); break;
+      case 'del-myturn': delMyTurn(el.dataset.id); break;
+      case 'add-insta': addInsta(); break;
+      case 'advance-insta': advanceInsta(el.dataset.id); break;
+      case 'set-insta-status': setInstaStatus(el.dataset.id, el.dataset.status); break;
+      case 'copy-insta-prompt': copyInstaPrompt(el.dataset.id); break;
+      case 'del-insta': delInsta(el.dataset.id); break;
+      case 'add-blog': addBlog(); break;
+      case 'copy-blog-prompt': copyBlogPrompt(el.dataset.id); break;
+      case 'toggle-blog-saved': toggleBlogSaved(el.dataset.id); break;
+      case 'del-blog': delBlog(el.dataset.id); break;
+      case 'copy-guide': copyText(GUIDE_PROMPTS[el.dataset.key] || '', '짧은 프롬프트를 복사했어요!'); break;
+      case 'fb-save': fbSave(); break;
+      case 'fb-disconnect': fbDisconnect(); break;
+      case 'fb-fill-default-url': fillDefaultDbUrl(); break;
+      case 'filter': setFilter(el.dataset.scope, el.dataset.tag); break;
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){ closeGuide(); }
+    if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)){
+      const ae = document.activeElement;
+      if(ae && (ae.id === 'chatInput')) addMessage();
+      else if(ae && ae.id === 'instaBody') addInsta();
+    }
+  });
+
+  const fbJson = document.getElementById('fbJson');
+  if(fbJson) fbJson.addEventListener('input', onFbJsonInput);
+
+  // 개별 값 입력 시 안내 메시지 정리
+  for(const k of FB_FIELDS){
+    const el = document.getElementById('fb_' + k);
+    if(el) el.addEventListener('input', () => { /* 수동 입력은 그대로 저장 시 반영 */ });
+  }
+
+  const myTurnInput = document.getElementById('myTurnInput');
+  if(myTurnInput) myTurnInput.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); addMyTurn(); } });
+  const instaTitle = document.getElementById('instaTitle');
+  if(instaTitle) instaTitle.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); document.getElementById('instaBody')?.focus(); } });
+  const blogTopic = document.getElementById('blogTopic');
+  if(blogTopic) blogTopic.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); addBlog(); } });
+}
+
+/* ---------- 시작 ---------- */
+function fillGuidePrompts(){
+  document.querySelectorAll('[data-prompt]').forEach(el => {
+    el.textContent = GUIDE_PROMPTS[el.dataset.prompt] || '';
+  });
+}
+
+function init(){
+  state = loadState();
+  buildTagSelects();
+  buildChatChips();
+  syncChatCompose();
+  fillGuidePrompts();
+  renderCoreTags();
+  bindEvents();
+  setTab('chat');
+  updateConnUI();
+
+  // 저장된 Firebase 설정이 있으면 자동 연결
+  let savedCfg = null;
+  try{
+    const raw = localStorage.getItem(CONFIG_KEY);
+    if(raw) savedCfg = JSON.parse(raw);
+  }catch(_){}
+  if(savedCfg && savedCfg.databaseURL){
+    writeFbFields(savedCfg);
+    connectFirebase(savedCfg);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
