@@ -287,7 +287,7 @@
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <h2 class="section-title">🔥 Firebase 간편 연동</h2>
-            <p class="hint mt-1">설정값을 넣으면 상태·채팅·초안·내 차례·메모가 모든 기기에서 실시간으로 동기화돼요. 비워 두면 이 브라우저에만 저장되는 '로컬 미리보기'로 동작해요.</p>
+            <p class="hint mt-1">기본 프로젝트(<b>seyeon-ai-office</b>)가 미리 연결돼 있어 열자마자 상태·채팅·초안·내 차례·메모가 모든 기기에서 실시간으로 동기화돼요. 다른 프로젝트로 바꾸려면 아래에 설정값을 넣고 [저장하고 연결]을 누르세요.</p>
           </div>
           <span id="fbStatusPill" class="conn-badge local shrink-0"><span class="conn-dot"></span>로컬 미리보기</span>
         </div>
@@ -505,6 +505,18 @@ const ROOT = 'aiOffice';
 const FB_VERSION = '10.12.5';
 const STORAGE_KEY = 'aiOfficeStateV3';
 const CONFIG_KEY = 'aiOfficeFirebaseConfigV1';
+const CONFIG_OFF_KEY = 'aiOfficeFirebaseOffV1'; // '연결 해제'를 누른 브라우저는 기본 설정으로도 다시 연결하지 않음
+
+/* 기본 Firebase 설정 (seyeon-ai-office · 무료 Spark 요금제 · Realtime Database 싱가포르 asia-southeast1) */
+const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCU0zNpI72_n1IctnXNYnlhM-xBK2-G9yg",
+  authDomain: "seyeon-ai-office.firebaseapp.com",
+  databaseURL: "https://seyeon-ai-office-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "seyeon-ai-office",
+  storageBucket: "seyeon-ai-office.firebasestorage.app",
+  messagingSenderId: "772143253806",
+  appId: "1:772143253806:web:0d568cdc5ee0e6daea52bf"
+};
 
 /* ---------- 상수 ---------- */
 const ASSISTANTS = [
@@ -1218,8 +1230,15 @@ function updateConnUI(){
   if(dis){
     let saved = false;
     try{ saved = !!localStorage.getItem(CONFIG_KEY); }catch(_){}
-    dis.classList.toggle('hidden', !saved);
+    dis.classList.toggle('hidden', !(saved || (!isFirebaseOptedOut() && hasDefaultFirebaseConfig())));
   }
+}
+
+function isFirebaseOptedOut(){
+  try{ return localStorage.getItem(CONFIG_OFF_KEY) === '1'; }catch(_){ return false; }
+}
+function hasDefaultFirebaseConfig(){
+  return !!(DEFAULT_FIREBASE_CONFIG && DEFAULT_FIREBASE_CONFIG.apiKey && DEFAULT_FIREBASE_CONFIG.projectId && DEFAULT_FIREBASE_CONFIG.databaseURL);
 }
 
 function disconnectFirebase(){
@@ -1531,13 +1550,13 @@ async function fbSave(){
     setFbMsg('databaseURL은 https:// 로 시작하는 주소여야 해요. 예) https://my-office-default-rtdb.firebaseio.com', 'err');
     return;
   }
-  try{ localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); }catch(_){}
+  try{ localStorage.setItem(CONFIG_KEY, JSON.stringify(cfg)); localStorage.removeItem(CONFIG_OFF_KEY); }catch(_){}
   await connectFirebase(cfg);
 }
 
 function fbDisconnect(){
   if(!confirm('Firebase 연결을 해제하고 로컬 미리보기로 돌아갈까요?\n(이 브라우저에 저장된 데이터는 그대로 남아요)')) return;
-  try{ localStorage.removeItem(CONFIG_KEY); }catch(_){}
+  try{ localStorage.removeItem(CONFIG_KEY); localStorage.setItem(CONFIG_OFF_KEY, '1'); }catch(_){}
   disconnectFirebase();
   connState = 'local'; connError = '';
   const fbJsonEl = document.getElementById('fbJson');
@@ -1946,7 +1965,8 @@ function init(){
   setTab('chat');
   updateConnUI();
 
-  // 저장된 Firebase 설정이 있으면 자동 연결
+  // 저장된 Firebase 설정이 있으면 자동 연결, 없으면 기본 설정으로 자동 연결
+  // (단, 사용자가 [연결 해제]를 누른 브라우저에서는 해제 상태를 유지)
   let savedCfg = null;
   try{
     const raw = localStorage.getItem(CONFIG_KEY);
@@ -1955,6 +1975,10 @@ function init(){
   if(savedCfg && savedCfg.databaseURL){
     writeFbFields(savedCfg);
     connectFirebase(savedCfg);
+  } else if(!isFirebaseOptedOut() && hasDefaultFirebaseConfig()){
+    const defaultCfg = Object.assign({}, DEFAULT_FIREBASE_CONFIG);
+    writeFbFields(defaultCfg);
+    connectFirebase(defaultCfg);
   }
 }
 
