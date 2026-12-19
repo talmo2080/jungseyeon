@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>정세연 대표의 1인 AI 오피스</title>
-<meta name="description" content="정세연 대표의 1인 AI 오피스 — 디온·뮤즈·챗지피티·버드 4명의 AI 비서와 함께 일하는 실시간 대시보드">
+<meta name="description" content="정세연 대표의 1인 AI 오피스 — 디온·뮤즈·클로드·버드 4명의 AI 비서와 함께 일하는 실시간 대시보드">
 <meta name="theme-color" content="#F5F4F9">
 <meta property="og:title" content="정세연 대표의 1인 AI 오피스">
-<meta property="og:description" content="디온·뮤즈·챗지피티·버드가 함께 일하고 있어요">
+<meta property="og:description" content="디온·뮤즈·클로드·버드가 함께 일하고 있어요">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23EDE9FE'/%3E%3Ctext x='50' y='68' font-size='56' font-weight='bold' text-anchor='middle' fill='%236D5BD0' font-family='Arial'%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -146,7 +146,7 @@
         <span class="conn-dot"></span><span id="connBadgeText">로컬 미리보기</span>
       </button>
     </div>
-    <p class="mt-2.5 text-[12.5px] text-slate-500">디온·뮤즈·챗지피티·버드가 함께 일하고 있어요</p>
+    <p class="mt-2.5 text-[12.5px] text-slate-500">디온·뮤즈·클로드·버드가 함께 일하고 있어요</p>
     <div class="summary-bar mt-2.5" aria-live="polite">
       <span class="flex items-center gap-1.5"><span class="pulse-dot"></span><span>근무 중 <b id="sumWorking" class="text-slate-800">0</b>명 · 대표 정세연 + AI 4명</span></span>
       <span class="text-slate-300">|</span>
@@ -264,7 +264,7 @@
               <p class="form-label">누구 일인가요</p>
               <select id="myTurnFrom" class="select mt-1.5 w-full" aria-label="담당 비서">
                 <option value="muse">뮤즈</option>
-                <option value="gpt">챗지피티</option>
+                <option value="claude">클로드</option>
                 <option value="bird">버드</option>
                 <option value="dion">디온</option>
                 <option value="ceo">직접</option>
@@ -357,7 +357,7 @@
     <section class="tab-pane hidden" data-pane="insta">
       <div class="card p-4">
         <h2 class="section-title">📸 인스타·뮤즈</h2>
-        <p class="hint mt-1">뮤즈가 만든 인스타 콘텐츠 초안을 등록하고, 챗지피티 더블체크 → 검수완료 → 발행완료 순서로 관리해요.</p>
+        <p class="hint mt-1">뮤즈가 만든 인스타 콘텐츠 초안을 등록하고, 클로드 더블체크 → 검수완료 → 발행완료 순서로 관리해요.</p>
 
         <div class="mt-3 rounded-[20px] border border-[#EFEDF7] bg-[#FAF9FE] p-3">
           <p class="form-label">새 인스타 초안</p>
@@ -418,7 +418,7 @@
     <div class="modal-body">
       <div class="rounded-2xl bg-[#F7F5FF] p-3 text-[11.5px] leading-relaxed text-slate-600">
         <b class="text-[#5F4FC8]">토큰(무료 크레딧)을 아끼는 기본 원칙</b><br>
-        자동으로 24시간 불러오는 대신, <b>일이 끝난 순간에만 한 번씩</b> 오피스에 기록해요. 챗지피티·버드는 '복사 → 붙여넣기'로 연결해서 추가 API 요금이 들지 않습니다.
+        자동으로 24시간 불러오는 대신, <b>일이 끝난 순간에만 한 번씩</b> 오피스에 기록해요. 클로드·버드는 '복사 → 붙여넣기'로 연결해서 추가 API 요금이 들지 않습니다.
       </div>
 
       <div class="guide-card">
@@ -453,14 +453,14 @@
         <div class="flex items-center gap-2.5">
           <span class="avatar" style="background:#E3F8EF;color:#0E9F6E">C</span>
           <div class="min-w-0 flex-1">
-            <p class="text-[12.5px] font-extrabold text-slate-800">챗지피티 (ChatGPT) · 내용 더블체크</p>
-            <p class="text-[10.5px] text-slate-400">복사 → 평소 쓰는 ChatGPT 앱에 붙여넣기</p>
+            <p class="text-[12.5px] font-extrabold text-slate-800">클로드 (Claude) · 내용 더블체크·글 다듬기</p>
+            <p class="text-[10.5px] text-slate-400">복사 → 평소 쓰는 Claude 앱에 붙여넣기</p>
           </div>
           <span class="tag" style="background:#E3F8EF;color:#0E9F6E">추가 API 없음</span>
         </div>
-        <p class="mt-2 text-[11.5px] leading-relaxed text-slate-600"><b>'인스타·뮤즈'</b> 탭의 <b>'챗GPT 더블체크용 프롬프트 복사'</b>를 누르고, 평소 쓰는 ChatGPT 앱에 붙여넣기만 하세요. 결과를 보고 초안을 고친 뒤 상태를 '검수완료'로 바꾸면 돼요. 자동 API 호출을 하지 않아 ChatGPT 요금이 따로 들지 않아요.</p>
-        <div class="prompt-box mt-2" data-prompt="gpt"></div>
-        <button type="button" data-action="copy-guide" data-key="gpt" class="btn-soft mt-2 w-full">📋 짧은 프롬프트 복사</button>
+        <p class="mt-2 text-[11.5px] leading-relaxed text-slate-600"><b>'인스타·뮤즈'</b> 탭의 <b>'클로드 더블체크용 프롬프트 복사'</b>를 누르고, 평소 쓰는 Claude 앱에 붙여넣기만 하세요. 결과를 보고 초안을 고친 뒤 상태를 '검수완료'로 바꾸면 돼요. 자동 API 호출을 하지 않아 Claude 요금이 따로 들지 않아요.</p>
+        <div class="prompt-box mt-2" data-prompt="claude"></div>
+        <button type="button" data-action="copy-guide" data-key="claude" class="btn-soft mt-2 w-full">📋 짧은 프롬프트 복사</button>
       </div>
 
       <div class="guide-card">
@@ -480,7 +480,7 @@
       <div class="rounded-2xl border border-violet-100 bg-white p-3">
         <p class="text-[12.5px] font-extrabold text-slate-800">💡 토큰 아끼는 3가지 약속</p>
         <ol class="mt-1.5 list-decimal space-y-1 pl-4 text-[11.5px] leading-relaxed text-slate-600">
-          <li>챗지피티·버드는 자동 호출 대신 <b>복사 → 붙여넣기</b> (추가 토큰 0원)</li>
+          <li>클로드·버드는 자동 호출 대신 <b>복사 → 붙여넣기</b> (추가 토큰 0원)</li>
           <li>뮤즈는 일이 끝났을 때만 <b>한 번</b> "오피스에 등록해 줘"</li>
           <li>디온은 매일 아침 브리핑 때 <b>한 번만</b> 기록</li>
         </ol>
@@ -503,7 +503,7 @@
 
 const ROOT = 'aiOffice';
 const FB_VERSION = '10.12.5';
-const STORAGE_KEY = 'aiOfficeStateV2';
+const STORAGE_KEY = 'aiOfficeStateV3';
 const CONFIG_KEY = 'aiOfficeFirebaseConfigV1';
 
 /* ---------- 상수 ---------- */
@@ -512,7 +512,7 @@ const ASSISTANTS = [
     bg:'#EEE9FF', fg:'#6A55D4', dot:'#7C6CF0', grad:'linear-gradient(160deg,#F6F3FF 0%,#EDE7FF 100%)', border:'#DDD4FB' },
   { id:'muse', name:'뮤즈 (Muse)', short:'뮤즈', role:'인스타 콘텐츠 매니저', letter:'M', emoji:'📸',
     bg:'#FDE9F3', fg:'#D63384', dot:'#EC4899', grad:'linear-gradient(160deg,#FFF5FA 0%,#FDE9F3 100%)', border:'#FBD0E3' },
-  { id:'gpt', name:'챗지피티 (ChatGPT)', short:'챗지피티', role:'내용 더블체크', letter:'C', emoji:'🤖',
+  { id:'claude', name:'클로드 (Claude)', short:'클로드', role:'내용 더블체크·글 다듬기', letter:'C', emoji:'🤖',
     bg:'#E3F8EF', fg:'#0E9F6E', dot:'#10B981', grad:'linear-gradient(160deg,#F3FCF8 0%,#E3F8EF 100%)', border:'#BFEFDC' },
   { id:'bird', name:'버드 (Naver Bird)', short:'버드', role:'네이버 블로그·임시저장', letter:'B', emoji:'🐦',
     bg:'#E8F0FF', fg:'#3B6FE0', dot:'#3B82F6', grad:'linear-gradient(160deg,#F4F8FF 0%,#E8F0FF 100%)', border:'#C9DCFF' }
@@ -528,7 +528,7 @@ const STATUS_CYCLE = ['working', 'waiting', 'done'];
 
 const INSTA_STATUSES = [
   { id:'작성중',       label:'작성중',       color:'#5F4FC8', bg:'#EDE9FE' },
-  { id:'챗GPT 검수중', label:'챗GPT 검수중', color:'#B7720A', bg:'#FFF4DC' },
+  { id:'클로드 검수중', label:'클로드 검수중', color:'#B7720A', bg:'#FFF4DC' },
   { id:'검수완료',     label:'검수완료',     color:'#0E9F6E', bg:'#E3F8EF' },
   { id:'발행완료',     label:'발행완료',     color:'#1D63E0', bg:'#E8F0FF' }
 ];
@@ -550,7 +550,7 @@ const FB_FIELDS = ['apiKey','authDomain','databaseURL','projectId','storageBucke
 const GUIDE_PROMPTS = {
   dion: "우리 AI 오피스(GitHub Pages 주소)의 '사내 채팅방'에 오늘 일정·할 일을 3줄 메모로 남기고, 내가 결정해야 하는 일은 '대표실 · 내 차례'에 추가해 줘. 업무 태그는 닥터리부트 / 관악저널 / 이음미디어 / 이음미디어평생교육원 중에서 골라 줘.",
   muse: "방금 만든 인스타 초안을 우리 AI 오피스 '인스타·뮤즈'에 등록해 줘. 제목·본문·업무 태그를 넣고 상태는 '작성중'으로. 발행은 하지 마. 그다음 사내 채팅방에 작업 요약을 메모로 남겨 줘.",
-  gpt: "아래 인스타그램 초안을 올리기 전에 더블체크해 줘. ① 사실과 다른 점 ② 맞춤법·어색한 문장 ③ 'OK' 또는 '수정 필요' 결론 — 항목당 한 줄로만 짧게 답해 줘.\n\n[제목]\n[본문]",
+  claude: "아래 인스타그램 초안을 올리기 전에 더블체크해 줘. ① 사실과 다른 점 ② 맞춤법·어색한 문장 ③ 'OK' 또는 '수정 필요' 결론 — 항목당 한 줄로만 짧게 답해 줘.\n\n[제목]\n[본문]",
   bird: "네이버 블로그에 올릴 글을 써서 '임시저장'까지 해 줘. 발행은 하지 마. 주제와 키워드는 내가 붙여넣은 대로, 1,500자 내외·소제목 3~4개·존댓말로 써 줘."
 };
 
@@ -652,15 +652,15 @@ function sampleState(){
 
   s.assistants.dion = { status:'working',  recent:'관악저널 518호 마감 일정·원고 현황 정리 중', tag:'journal', updatedAt: now - 12*min };
   s.assistants.muse = { status:'working',  recent:'인스타 초안 「겨울철 두피 건조 관리 3가지」 작성 중', tag:'dr', updatedAt: now - 25*min };
-  s.assistants.gpt  = { status:'done',     recent:'이음미디어평생교육원 1기 모집 공고문 표현 더블체크 완료', tag:'edu', updatedAt: now - 40*min };
+  s.assistants.claude = { status:'done',   recent:'이음미디어평생교육원 1기 모집 공고문 표현 더블체크 완료', tag:'edu', updatedAt: now - 40*min };
   s.assistants.bird = { status:'working',  recent:'블로그 「이음미디어 새 소식」 임시저장 준비 중', tag:'media', updatedAt: now - 18*min };
 
   s.messages = {
     'm-seed-1': { id:'m-seed-1', from:'ceo',  to:'muse', kind:'task', tag:'dr',      text:'이번 주 인스타 주제로 「겨울철 두피 건조 관리 3가지」 초안 올려 줘.', createdAt: now - 3*hr },
     'm-seed-2': { id:'m-seed-2', from:'muse', to:'ceo',  kind:'memo', tag:'dr',      text:'초안 2편 작성했어요. 「인스타·뮤즈」 탭에 올려 뒀어요!', createdAt: now - 170*min },
-    'm-seed-3': { id:'m-seed-3', from:'ceo',  to:'gpt',  kind:'task', tag:'edu',     text:'이음미디어평생교육원 1기 모집 공고문 표현을 더블체크해 줘.', createdAt: now - 150*min },
+    'm-seed-3': { id:'m-seed-3', from:'ceo',  to:'claude', kind:'task', tag:'edu',     text:'이음미디어평생교육원 1기 모집 공고문 표현을 더블체크해 줘.', createdAt: now - 150*min },
     'm-seed-4': { id:'m-seed-4', from:'ceo',  to:'dion', kind:'task', tag:'journal', text:'관악저널 518호 마감 일정과 원고 현황을 정리해 줘.', createdAt: now - 120*min },
-    'm-seed-5': { id:'m-seed-5', from:'gpt',  to:'ceo',  kind:'memo', tag:'edu',     text:'공고문에서 "보장"은 "지원"으로 바꾸는 게 안전해요. 수정 포인트 3개 정리했어요.', createdAt: now - 110*min },
+    'm-seed-5': { id:'m-seed-5', from:'claude', to:'ceo', kind:'memo', tag:'edu',     text:'공고문에서 "보장"은 "지원"으로 바꾸는 게 안전해요. 수정 포인트 3개 정리했어요.', createdAt: now - 110*min },
     'm-seed-6': { id:'m-seed-6', from:'ceo',  to:'bird', kind:'task', tag:'media',   text:'이음미디어 새 소식을 네이버 블로그 글로 써서 임시저장까지 해 줘.', createdAt: now - 80*min },
     'm-seed-7': { id:'m-seed-7', from:'dion', to:'ceo',  kind:'memo', tag:'journal', text:'관악저널 518호 원고 3편 입고, 마감은 다음 주 화요일이에요.', createdAt: now - 45*min },
     'm-seed-8': { id:'m-seed-8', from:'ceo',  to:'dion', kind:'memo', tag:'media',   text:'이음미디어 홈페이지 공지 문구 최신본 확인해 줘.', createdAt: now - 25*min }
@@ -668,13 +668,13 @@ function sampleState(){
 
   s.myTurn = {
     't-seed-1': { id:'t-seed-1', text:'뮤즈가 올린 인스타 초안 「겨울철 두피 건조」 문구 최종 확인', from:'muse', tag:'dr',      done:false, createdAt: now - 165*min },
-    't-seed-2': { id:'t-seed-2', text:'이음미디어평생교육원 1기 모집 공고문 최종 승인', from:'gpt',  tag:'edu',     done:false, createdAt: now - 105*min },
+    't-seed-2': { id:'t-seed-2', text:'이음미디어평생교육원 1기 모집 공고문 최종 승인', from:'claude', tag:'edu',     done:false, createdAt: now - 105*min },
     't-seed-3': { id:'t-seed-3', text:'관악저널 518호 기자수첩 제목 확정', from:'dion', tag:'journal', done:false, createdAt: now - 40*min },
     't-seed-4': { id:'t-seed-4', text:'이음미디어 홈페이지 배너 문구 확인', from:'dion', tag:'media', done:true, createdAt: now - 1*day, doneAt: now - 5*hr }
   };
 
   s.instaDrafts = {
-    'i-seed-1': { id:'i-seed-1', title:'겨울철 두피 건조, 이렇게 관리해 보세요', tag:'dr', status:'챗GPT 검수중', createdAt: now - 170*min,
+    'i-seed-1': { id:'i-seed-1', title:'겨울철 두피 건조, 이렇게 관리해 보세요', tag:'dr', status:'클로드 검수중', createdAt: now - 170*min,
       body:'찬바람이 불면 두피도 얼굴처럼 건조해져요.\n\n오늘은 겨울철 두피 건조를 줄이는 3가지 습관을 정리했어요.\n1. 샴푸는 미지근한 물로, 2분 안에 헹구기\n2. 두피 보습은 세안 직후처럼 바로\n3. 드라이어는 약풍으로, 한곳에 오래 대지 않기\n\n여러분은 어떤 습관을 하고 계세요?' },
     'i-seed-2': { id:'i-seed-2', title:'관악저널 518호, 구정 소식 미리보기', tag:'journal', status:'작성중', createdAt: now - 1*day,
       body:'관악저널 518호가 곧 나옵니다.\n이번 호 구정 소식과 우리 동네 이야기를 미리 소개해 드려요.\n\n자세한 내용은 관악저널 홈페이지에서 확인해 주세요.' },
@@ -694,13 +694,19 @@ function sampleState(){
   return s;
 }
 
+/* 이전 저장 데이터 호환 — 예전 비서 id와 검수 상태 이름을 '클로드'로 옮겨 읽는다 */
+const LEGACY_ASSISTANT_IDS = { '\u0067\u0070\u0074': 'claude' };
+const LEGACY_INSTA_STATUS = { '\uCC57\u0047\u0050\u0054 \uAC80\uC218\uC911': '클로드 검수중' };
+function migrateLegacyAssistantId(id){ return LEGACY_ASSISTANT_IDS[id] || id; }
+
 function normalizeState(raw){
   const out = emptyState();
   if(!raw || typeof raw !== 'object') return out;
 
   if(raw.assistants && typeof raw.assistants === 'object'){
     for(const a of ASSISTANTS){
-      const rv = raw.assistants[a.id];
+      const legacyKey = Object.keys(LEGACY_ASSISTANT_IDS).find(k => LEGACY_ASSISTANT_IDS[k] === a.id);
+      const rv = raw.assistants[a.id] || (legacyKey ? raw.assistants[legacyKey] : null);
       if(rv && typeof rv === 'object'){
         out.assistants[a.id] = {
           status: STATUS_CYCLE.includes(rv.status) ? rv.status : 'waiting',
@@ -716,16 +722,22 @@ function normalizeState(raw){
     const v = raw[key];
     if(v && typeof v === 'object'){
       const obj = {};
+      const fix = (it) => {
+        if(it.from) it.from = migrateLegacyAssistantId(it.from);
+        if(it.to) it.to = migrateLegacyAssistantId(it.to);
+        if(key === 'instaDrafts' && LEGACY_INSTA_STATUS[it.status]) it.status = LEGACY_INSTA_STATUS[it.status];
+        return it;
+      };
       if(Array.isArray(v)){
         v.forEach((it, i) => {
           if(it && typeof it === 'object'){
             const id = it.id || (key + '-' + i + '-' + (it.createdAt || 0));
-            obj[id] = Object.assign({}, it, { id });
+            obj[id] = fix(Object.assign({}, it, { id }));
           }
         });
       } else {
         for(const [id, it] of Object.entries(v)){
-          if(it && typeof it === 'object') obj[id] = Object.assign({}, it, { id: it.id || id });
+          if(it && typeof it === 'object') obj[id] = fix(Object.assign({}, it, { id: it.id || id }));
         }
       }
       out[key] = obj;
@@ -1042,7 +1054,7 @@ function renderInstaList(){
         <p class="mt-1.5 whitespace-pre-wrap break-words rounded-xl bg-[#FAF9FE] p-2.5 text-[12px] leading-relaxed text-slate-600">${body}</p>
       </details>
       <div class="mt-3 flex flex-wrap items-center gap-1.5">
-        <button type="button" data-action="copy-insta-prompt" data-id="${esc(d.id)}" class="btn-soft">🤖 챗GPT 더블체크용 프롬프트 복사</button>
+        <button type="button" data-action="copy-insta-prompt" data-id="${esc(d.id)}" class="btn-soft">🤖 클로드 더블체크용 프롬프트 복사</button>
         <button type="button" data-action="del-insta" data-id="${esc(d.id)}" class="btn-ghost ml-auto" aria-label="초안 삭제">🗑 삭제</button>
       </div>
       <div class="mt-3 flex items-center gap-1 overflow-x-auto no-scrollbar">${steps}</div>
@@ -1716,7 +1728,7 @@ function advanceInsta(id){
 function copyInstaPrompt(id){
   const d = state.instaDrafts[id];
   if(!d) return;
-  copyText(buildInstaPrompt(d), '챗GPT 더블체크용 프롬프트를 복사했어요! ChatGPT에 붙여넣어 주세요.');
+  copyText(buildInstaPrompt(d), '클로드 더블체크용 프롬프트를 복사했어요! Claude에 붙여넣어 주세요.');
 }
 
 function delInsta(id){
